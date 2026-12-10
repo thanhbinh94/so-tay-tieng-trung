@@ -1,7 +1,7 @@
 import { h, clear } from './lib/dom.js';
 import { isOpen, closeBigCard } from './views/bigcard.js';
 import { setOffline } from './views/common.js';
-import { backAction } from './lib/back.js';
+import { backAction, isHome } from './lib/back.js';
 
 const TABS = [
   { id: 's', label: 'Tình huống', icon: '💬', load: () => import('./views/scenarios.js') },
@@ -10,12 +10,16 @@ const TABS = [
   { id: 'd', label: 'Từ điển', icon: '🔍', load: () => import('./views/dict.js') },
   { id: 'm', label: 'Của tôi', icon: '⭐', load: () => import('./views/mine.js') },
 ];
+// Not a tab: the emergency page, shown under the 's' tab.
+const EMERGENCY_ROUTE = { id: 'e', highlight: 's', load: () => import('./views/emergency.js') };
+const PLACES_ROUTE = { id: 'l', highlight: 's', load: () => import('./views/places.js') };
 
 const view = document.getElementById('view');
 const tabs = document.getElementById('tabs');
 const tabEls = new Map();
 for (const t of TABS) {
   const a = h('a', { class: 'tab', href: '#/' + t.id, 'aria-label': t.label }, h('span', { class: 'tab-ico', 'aria-hidden': 'true' }, t.icon), h('span', { class: 'tab-label' }, t.label));
+  a.addEventListener('click', () => { if (location.hash === a.getAttribute('href')) window.scrollTo(0, 0); });
   tabEls.set(t.id, a);
   tabs.append(a);
 }
@@ -34,7 +38,7 @@ if (capApp?.addListener) {
 
 export function parse(hash) {
   const parts = String(hash || '').replace(/^#\/?/, '').split('/').filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
-  const tab = TABS.find((t) => t.id === parts[0]) || TABS[0];
+  const tab = parts[0] === 'e' ? EMERGENCY_ROUTE : parts[0] === 'l' ? PLACES_ROUTE : TABS.find((t) => t.id === parts[0]) || TABS[0];
   return { tab, params: parts.slice(1) };
 }
 
@@ -43,13 +47,14 @@ async function route() {
   if (isOpen()) closeBigCard(true);
   const my = ++token;
   const { tab, params } = parse(location.hash);
-  for (const [id, a] of tabEls) { a.classList.toggle('on', id === tab.id); if (id === tab.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  for (const [id, a] of tabEls) { a.classList.toggle('on', id === (tab.highlight || tab.id)); if (id === (tab.highlight || tab.id)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   try {
     const mod = await tab.load();
     if (my !== token) return;
     clear(view);
     mod.render(view, params);
     window.scrollTo(0, 0);
+    mod.afterScroll?.(params); // after the reset above, so a view can scroll to its own target
   } catch (e) {
     if (my !== token) return;
     clear(view);
@@ -78,7 +83,7 @@ async function readyVersion(scope) {
 function startServiceWorker() {
   const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
-  const home = () => parse(location.hash).params.length === 0 && !isOpen();
+  const home = () => isHome(location.hash, isOpen());
 
   const tryUpdate = (reg) => {
     if (reg.waiting && navigator.serviceWorker.controller && home()) reg.waiting.postMessage({ type: 'skip-waiting' });

@@ -57,16 +57,23 @@ window.addEventListener('popstate', () => {
   if (overlay) closeBigCard(true);
 });
 
-// opts: { emoji?, zh, py?, vi?, note?, extra?: {zh,py,vi} }
+// opts: { emoji?, zh, py?, vi?, note?, en?, extra?: {zh,py,vi,en}, lead?: {zh,py,vi} (a fixed line shown above the name) }
 export function openBigCard(opts) {
   if (overlay) closeBigCard(true);
   const zhEl = h('div', { class: 'bc-zh', lang: 'zh-CN' }, opts.zh);
   const zhBox = h('div', { class: 'bc-zhbox' }, zhEl);
+  const lead = opts.lead ? h('div', { class: 'bc-lead' },
+    h('div', { class: 'bc-lzh', lang: 'zh-CN' }, opts.lead.zh),
+    opts.lead.py ? h('div', { class: 'bc-py small' }, opts.lead.py) : null,
+    opts.lead.vi ? h('div', { class: 'bc-vi small' }, opts.lead.vi) : null,
+    h('div', { class: 'bc-actions' }, speakBtn(opts.lead.zh, 'big'))) : null;
   const parts = [
+    lead,
     opts.emoji ? h('div', { class: 'bc-emoji', 'aria-hidden': 'true' }, opts.emoji) : null,
     zhBox,
     opts.py ? h('div', { class: 'bc-py' }, opts.py) : null,
     opts.vi ? h('div', { class: 'bc-vi' }, opts.vi) : null,
+    opts.en ? h('div', { class: 'bc-en', lang: 'en' }, opts.en) : null,
     opts.note ? h('div', { class: 'bc-note' }, opts.note) : null,
     opts.zh ? h('div', { class: 'bc-actions' }, speakBtn(opts.zh, 'big')) : null,
   ];
@@ -75,6 +82,7 @@ export function openBigCard(opts) {
       h('div', { class: 'bc-xzh', lang: 'zh-CN' }, opts.extra.zh),
       opts.extra.py ? h('div', { class: 'bc-py small' }, opts.extra.py) : null,
       opts.extra.vi ? h('div', { class: 'bc-vi small' }, opts.extra.vi) : null,
+      opts.extra.en ? h('div', { class: 'bc-en', lang: 'en' }, opts.extra.en) : null,
       h('div', { class: 'bc-actions' }, speakBtn(opts.extra.zh, 'big'))));
   }
   overlay = h('div', { class: 'bigcard', role: 'dialog', 'aria-modal': 'true', onclick: () => closeBigCard() },

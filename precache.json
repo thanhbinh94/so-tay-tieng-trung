@@ -1,30 +1,38 @@
 {
- "version": "7097c3a17792",
- "bytes": 24717888,
+ "version": "9d9054808d5c",
+ "bytes": 28640149,
  "files": [
   {
    "path": "app.css",
-   "hash": "ba49d29238cd9f8d"
+   "hash": "67b912d4094bb72d"
   },
   {
    "path": "app.js",
-   "hash": "64459066256b1a83"
+   "hash": "4538f739e965f8ed"
   },
   {
    "path": "audio/index.json",
-   "hash": "819229683d1406cf"
+   "hash": "eb6b6ca31bb22db3"
   },
   {
    "path": "audio/pack-0.bin",
-   "hash": "141cb5875cc09ae3"
+   "hash": "331862f3d58657b3"
   },
   {
    "path": "audio/pack-1.bin",
-   "hash": "847c6165da2dfc5c"
+   "hash": "3570ed3b39b7eb25"
   },
   {
    "path": "audio/pack-2.bin",
-   "hash": "2e1f03d601b400ef"
+   "hash": "518d7164a998ceac"
+  },
+  {
+   "path": "audio/pack-3.bin",
+   "hash": "67d06f5580c1e92e"
+  },
+  {
+   "path": "data/emergency.js",
+   "hash": "7c7700593692fcbb"
   },
   {
    "path": "data/groups.js",
@@ -32,75 +40,111 @@
   },
   {
    "path": "data/index.js",
-   "hash": "b9a455db268bd872"
+   "hash": "e3113d8465eccc23"
+  },
+  {
+   "path": "data/places-general.js",
+   "hash": "6190ad5c4a2938f8"
+  },
+  {
+   "path": "data/places.js",
+   "hash": "1871d30fb99bd7e3"
   },
   {
    "path": "data/point.js",
-   "hash": "cfacc721aac7593b"
+   "hash": "b07a8de565f6002d"
   },
   {
    "path": "data/sc-airport.js",
-   "hash": "1a75000cd952c1bb"
+   "hash": "2128c750c4b323cc"
   },
   {
    "path": "data/sc-ask.js",
-   "hash": "69c403e14cac0a3f"
+   "hash": "307c42756d9a2c7f"
   },
   {
    "path": "data/sc-food.js",
-   "hash": "36ecf5230cf90c42"
+   "hash": "c4382cf37bb193fb"
   },
   {
    "path": "data/sc-health.js",
-   "hash": "03dbb6a223fbcfc1"
+   "hash": "a8cf9ae5d051436a"
   },
   {
    "path": "data/sc-hotel.js",
-   "hash": "e166c18b0f7e4b93"
+   "hash": "b9d91bf6f6e7c17d"
+  },
+  {
+   "path": "data/sc-more-1.js",
+   "hash": "95900c2fd098952c"
+  },
+  {
+   "path": "data/sc-more-2.js",
+   "hash": "3193a46224f43317"
+  },
+  {
+   "path": "data/sc-more-3.js",
+   "hash": "f69db2888acca7ac"
   },
   {
    "path": "data/sc-pay.js",
-   "hash": "b1d3984138f71e18"
+   "hash": "cff6a8b4eb6a7b37"
   },
   {
    "path": "data/sc-phone.js",
-   "hash": "f898346bb257a375"
+   "hash": "2de7bfe14da33ea2"
   },
   {
    "path": "data/sc-ride.js",
-   "hash": "de7e39e240e0d2d5"
+   "hash": "beb8d4cd23f7e6eb"
   },
   {
    "path": "data/sc-shop.js",
-   "hash": "16aa71e33f40eedf"
+   "hash": "ce307e70ec0f7d74"
   },
   {
    "path": "data/sc-sight.js",
-   "hash": "b2356827a471bf37"
+   "hash": "9281023e78e86fe1"
   },
   {
    "path": "data/sc-sos.js",
-   "hash": "1c7b097752ae0fe5"
+   "hash": "2cd5f21bbd6698b7"
   },
   {
    "path": "data/sc-train.js",
-   "hash": "b4b227da9d3f37ca"
+   "hash": "bdb581f59472243f"
   },
   {
    "path": "data/signs.js",
-   "hash": "c7344f73db14c895"
+   "hash": "c6b778fc718e932e"
   },
   {
    "path": "data/stages.js",
-   "hash": "fb9fb82196d83efa"
+   "hash": "fca62fe4d70382e9"
   },
   {
    "path": "data/vocab-1.js",
-   "hash": "a258e8ee72387b8b"
+   "hash": "31c5c6ae375a7dda"
   },
   {
    "path": "data/vocab-2.js",
-   "hash": "27f3ff1abd5d3d33"
+   "hash": "b0b501e78ca43c5a"
+  },
+  {
+   "path": "data/vocab-3.js",
+   "hash": "b7df48ed06e9a0b5"
+  },
+  {
+   "path": "data/vocab-4.js",
+   "hash": "5cc6f8a5070d4851"
+  },
+  {
+   "path": "data/vocab-5.js",
+   "hash": "a76718ba55571969"
+  },
+  {
+   "path": "data/vocab-6.js",
+   "hash": "8849855a325a15e4"
   },
   {
    "path": "dict-worker.js",
@@ -144,7 +188,7 @@
   },
   {
    "path": "lib/back.js",
-   "hash": "51f30f169aea59d5"
+   "hash": "5526e7941edfe180"
   },
   {
    "path": "lib/dom.js",
@@ -152,7 +196,7 @@
   },
   {
    "path": "lib/scsearch.js",
-   "hash": "0ab02dc2fdb87d16"
+   "hash": "7073047cc1822a59"
   },
   {
    "path": "lib/search.js",
@@ -160,7 +204,7 @@
   },
   {
    "path": "lib/store.js",
-   "hash": "b593c0786fbb1f9a"
+   "hash": "00d0f5e1dc9aa0f0"
   },
   {
    "path": "lib/text.js",
@@ -172,7 +216,7 @@
   },
   {
    "path": "views/bigcard.js",
-   "hash": "675dd8dfb6461113"
+   "hash": "1174822b0fa36525"
   },
   {
    "path": "views/common.js",
@@ -183,20 +227,28 @@
    "hash": "87772c0960c23788"
   },
   {
+   "path": "views/emergency.js",
+   "hash": "2f38e4d523c5e539"
+  },
+  {
    "path": "views/mine.js",
-   "hash": "c935b5e5c7b2bc99"
+   "hash": "d484d386c83d79ad"
+  },
+  {
+   "path": "views/places.js",
+   "hash": "7a6978eba8865583"
   },
   {
    "path": "views/point.js",
-   "hash": "c5a3758df14cddd5"
+   "hash": "252e031569b163ca"
   },
   {
    "path": "views/scenarios.js",
-   "hash": "fce0c629f2904fea"
+   "hash": "b99e8b42063d84b2"
   },
   {
    "path": "views/vocab.js",
-   "hash": "3003e5380a95142f"
+   "hash": "4e30495726ef3001"
   }
  ]
 }

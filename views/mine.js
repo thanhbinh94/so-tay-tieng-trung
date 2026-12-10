@@ -6,7 +6,7 @@ import { speakBtn, offline } from './common.js';
 function favRow(f, repaint) {
   return h('div', { class: 'phrase' },
     h('button', { type: 'button', class: 'phrase-main', onclick: () => openBigCard(f) },
-      h('span', { class: 'zh', lang: 'zh-CN' }, f.zh), f.py ? h('span', { class: 'py' }, f.py) : null, f.vi ? h('span', { class: 'vi' }, f.vi) : null),
+      h('span', { class: 'zh', lang: 'zh-CN' }, f.zh), f.py ? h('span', { class: 'py' }, f.py) : null, f.vi ? h('span', { class: 'vi' }, f.vi) : null, f.en ? h('span', { class: 'en', lang: 'en' }, f.en) : null),
     h('div', { class: 'phrase-tools' }, speakBtn(f.zh),
       h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Bỏ lưu', onclick: () => { store.toggleFav(f); repaint(); } }, '✕')));
 }
@@ -31,7 +31,7 @@ function showCard(c) {
   openBigCard({ zh: c.zh || c.title, vi: c.zh ? c.title : '', note: c.note });
 }
 
-export function render(root) {
+export function render(root, params = []) {
   const favBox = h('div', { class: 'list' });
   const cardBox = h('div', { class: 'list' });
   const formBox = h('div', {});
@@ -88,4 +88,7 @@ export function render(root) {
       h('p', {}, 'Nghĩa trong từ điển là bản dịch máy, chỉ để tham khảo. Tiếng đọc do máy tính tạo ra.'),
       h('p', {}, 'Nếu không thấy nút 🔊: cài giọng đọc tiếng Trung trong cài đặt của điện thoại. Nên tải sẵn gói tiếng Trung và tiếng Việt trong Google Dịch.'),
       h('p', {}, 'Phiên bản: ', ver)));
+  // #/m/new?title=… opens the card form with that title (used by the emergency page)
+  const pre = /^new\?title=(.*)$/.exec(params[0] || '');
+  if (pre) openForm({ title: pre[1] });
 }

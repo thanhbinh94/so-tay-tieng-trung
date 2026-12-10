@@ -1,11 +1,12 @@
-import { GROUPS, SCENARIOS, STAGES } from '../data/index.js';
+import { PLACES, GROUPS, SCENARIOS, STAGES } from '../data/index.js';
 import { stripVi, stripTone, hasHan } from '../lib/text.js';
-import { createScenarioSearch } from '../lib/scsearch.js';
+import { createScenarioSearch, createPlaceSearch } from '../lib/scsearch.js';
 import { h, clear } from '../lib/dom.js';
 import { openBigCard } from './bigcard.js';
 import { speakBtn, starBtn, phraseKey, backLink, emptyNote } from './common.js';
 
 const search = createScenarioSearch({ stripVi, stripTone, hasHan });
+const searchPlaces = createPlaceSearch({ stripVi, stripTone, hasHan });
 const byId = new Map(SCENARIOS.map((s) => [s.id, s]));
 let openStage = null;
 
@@ -23,28 +24,30 @@ function phraseRow(ph) {
     h('button', { type: 'button', class: 'phrase-main', onclick: () => openBigCard(ph) },
       h('span', { class: 'zh', lang: 'zh-CN' }, ph.zh),
       h('span', { class: 'py' }, ph.py),
-      h('span', { class: 'vi' }, ph.vi)),
-    h('div', { class: 'phrase-tools' }, speakBtn(ph.zh), starBtn({ k: phraseKey(ph.zh), zh: ph.zh, py: ph.py, vi: ph.vi })));
+      h('span', { class: 'vi' }, ph.vi),
+      ph.en ? h('span', { class: 'en', lang: 'en' }, ph.en) : null),
+    h('div', { class: 'phrase-tools' }, speakBtn(ph.zh), starBtn({ k: phraseKey(ph.zh), zh: ph.zh, py: ph.py, vi: ph.vi, en: ph.en })));
 }
 
 function renderHome(root) {
   const results = h('div', { class: 'results', hidden: true });
   const main = h('div', {});
   const box = h('input', {
-    type: 'search', class: 'search', placeholder: 'Tìm: "nhà vệ sinh", 厕所, ceshuo…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Tìm tình huống',
+    type: 'search', class: 'search', placeholder: 'Tìm: "nhà vệ sinh", toilet, 厕所, ceshuo…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Tìm tình huống',
     oninput: () => {
       const q = box.value;
       const found = search(SCENARIOS, q);
+      const spots = searchPlaces(PLACES.cities, q);
       main.hidden = !!q.trim();
       results.hidden = !q.trim();
       clear(results);
       if (q.trim()) {
-        if (!found.length) results.append(emptyNote('Không thấy. Thử từ khác, tiếng Việt không dấu hoặc pinyin.'));
+        if (!found.length && !spots.length) results.append(emptyNote('Không thấy. Thử từ khác, tiếng Việt không dấu hoặc pinyin.'));
         for (const f of found) results.append(scenarioRow(f.sc, f.hit && f.hit.zh));
+        for (const s of spots) { const o = s.place || s.city; results.append(h('a', { class: 'row link', href: '#/l/' + o.id }, h('span', { class: 'grow' }, h('span', { class: 'title' }, '📍 ' + o.vi + ' — ' + o.zh)))); }
       }
     },
   });
-  main.append(h('p', { class: 'sos-line' }, 'Khẩn cấp: công an 110 · cấp cứu 120 · cứu hỏa 119'));
   if (STAGES && STAGES.length) {
     const panel = h('div', { class: 'stage-panel' });
     const fill = () => {
@@ -67,7 +70,7 @@ function renderHome(root) {
     const n = SCENARIOS.filter((s) => s.group === g.id).length;
     return h('a', { class: 'tile', href: '#/s/g/' + g.id }, h('span', { class: 'big-ico' }, g.icon), h('span', { class: 'tile-title' }, g.title), h('span', { class: 'sub' }, n + ' tình huống'));
   })));
-  root.append(h('h1', {}, 'Tình huống'), box, results, main);
+  root.append(h('a', { class: 'sos-btn', href: '#/e' }, '🆘 Khẩn cấp · 110 · 120 · 119'), h('a', { class: 'sos-btn places-btn', href: '#/l' }, '🗺️ Địa danh & cần biết'), h('h1', {}, 'Tình huống'), box, results, main);
 }
 
 function renderGroup(root, gid) {
