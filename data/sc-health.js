@@ -1,0 +1,156 @@
+// Scenarios of group "health". Checked content: change wording only on purpose.
+export default [
+  {
+    id: 'health-pharmacy', group: 'health', title: 'Mua thuốc ở hiệu thuốc', icon: '💊', kind: 'daily',
+    phrases: [
+      { zh: '我想买退烧药。', py: 'Wǒ xiǎng mǎi tuìshāoyào.', vi: 'Tôi muốn mua thuốc hạ sốt.' },
+      { zh: '我头疼，想买止痛药。', py: 'Wǒ tóuténg, xiǎng mǎi zhǐtòngyào.', vi: 'Tôi đau đầu, muốn mua thuốc giảm đau.' },
+      { zh: '我拉肚子，有什么药？', py: 'Wǒ lā dùzi, yǒu shénme yào?', vi: 'Tôi bị tiêu chảy, có thuốc gì không?' },
+      { zh: '这个药怎么吃？', py: 'Zhège yào zěnme chī?', vi: 'Thuốc này uống thế nào?',
+        r: [ { zh: '一天三次，每次一片。', py: 'Yì tiān sān cì, měi cì yí piàn.', vi: 'Ngày ba lần, mỗi lần một viên.' } ] },
+    ],
+  },
+  {
+    id: 'health-symptoms', group: 'health', title: 'Tả triệu chứng cho nhân viên', icon: '📝', kind: 'daily',
+    phrases: [
+      { zh: '我嗓子疼。', py: 'Wǒ sǎngzi téng.', vi: 'Tôi đau họng.' },
+      { zh: '我从昨天开始不舒服。', py: 'Wǒ cóng zuótiān kāishǐ bù shūfu.', vi: 'Tôi thấy khó chịu từ hôm qua.' },
+      { zh: '这里疼。', py: 'Zhèlǐ téng.', vi: 'Đau ở đây.' },
+      { zh: '我发烧了。', py: 'Wǒ fāshāo le.', vi: 'Tôi bị sốt.' },
+    ],
+  },
+  {
+    id: 'health-cold-fever', group: 'health', title: 'Cảm, sốt, ho', icon: '🤧', kind: 'trouble',
+    signs: 'Sốt từ 38°C, ho nhiều, người mệt, rét run. Gió lạnh ở Lệ Giang và trên núi làm bệnh nặng hơn. Chữ hay gặp: 发烧 (sốt), 感冒 (cảm), 咳嗽 (ho).',
+    steps: [
+      'Uống nhiều nước ấm, mặc đủ ấm và nghỉ ngơi trong phòng.',
+      'Mua thuốc hạ sốt, thuốc cảm ở hiệu thuốc (药店). Đưa hộp thuốc quen dùng cho dược sĩ xem.',
+      'Sốt trên 39°C, khó thở hoặc sốt quá 3 ngày: đi khám bệnh viện, nhờ khách sạn gọi xe.',
+    ],
+    phrases: [
+      { zh: '我感冒了。', py: 'Wǒ gǎnmào le.', vi: 'Tôi bị cảm.' },
+      { zh: '我发烧，三十八度。', py: 'Wǒ fāshāo, sānshíbā dù.', vi: 'Tôi sốt 38 độ.' },
+      { zh: '我咳嗽得很厉害。', py: 'Wǒ késou de hěn lìhai.', vi: 'Tôi ho rất nhiều.' },
+      { zh: '有没有感冒药？', py: 'Yǒu méiyǒu gǎnmàoyào?', vi: 'Có thuốc cảm không?',
+        r: [ { zh: '有，在这边。', py: 'Yǒu, zài zhèbiān.', vi: 'Có, ở bên này.' },
+             { zh: '没有，药店在前面。', py: 'Méiyǒu, yàodiàn zài qiánmiàn.', vi: 'Không có, hiệu thuốc ở phía trước.' } ] },
+      { zh: '请给我退烧药。', py: 'Qǐng gěi wǒ tuìshāoyào.', vi: 'Xin cho tôi thuốc hạ sốt.' },
+    ],
+  },
+  {
+    id: 'health-stomach', group: 'health', title: 'Đau bụng, tiêu chảy, ngộ độc thức ăn', icon: '🤢', kind: 'trouble',
+    signs: 'Đau quặn bụng, đi ngoài nhiều lần, buồn nôn, nôn. Hay xảy ra sau khi ăn đồ lạ, đồ sống, hải sản. Chữ hay gặp: 腹泻 (tiêu chảy), 呕吐 (nôn).',
+    steps: [
+      'Uống nước bù điện giải ORS (口服补液盐), uống từng ngụm nhỏ.',
+      'Tạm nhịn đồ dầu mỡ và cay. Ăn cháo, bánh mì, chuối cho dễ tiêu.',
+      'Mua thuốc cầm tiêu chảy ở hiệu thuốc (药店), hỏi dược sĩ trước khi uống.',
+      'Đau dữ dội, nôn mãi không ngừng, có máu hoặc không đi tiểu được: đến bệnh viện ngay, gọi 120 nếu không tự đi được.',
+    ],
+    phrases: [
+      { zh: '我拉肚子，还吐了。', py: 'Wǒ lā dùzi, hái tǔ le.', vi: 'Tôi bị tiêu chảy, lại còn nôn.' },
+      { zh: '我可能吃坏肚子了。', py: 'Wǒ kěnéng chī huài dùzi le.', vi: 'Tôi có thể đã ăn phải thứ gì đó nên đau bụng.' },
+      { zh: '有止泻药吗？', py: 'Yǒu zhǐxièyào ma?', vi: 'Có thuốc cầm tiêu chảy không?',
+        r: [ { zh: '有的，您等一下。', py: 'Yǒu de, nín děng yíxià.', vi: 'Có ạ, anh/chị đợi chút.' } ] },
+      { zh: '我需要去医院。', py: 'Wǒ xūyào qù yīyuàn.', vi: 'Tôi cần đi bệnh viện.' },
+      { zh: '厕所在哪里？', py: 'Cèsuǒ zài nǎlǐ?', vi: 'Nhà vệ sinh ở đâu?' },
+    ],
+  },
+  {
+    id: 'health-allergy', group: 'health', title: 'Dị ứng thuốc, dị ứng đồ ăn, nổi mẩn', icon: '🥜', kind: 'trouble',
+    signs: 'Nổi mẩn đỏ, ngứa, sưng môi hoặc mặt, khó thở, nổi mề đay. Chữ hay gặp: 过敏 (dị ứng), 皮疹 (mẩn đỏ), 荨麻疹 (mề đay).',
+    steps: [
+      'Ngừng ngay món ăn hoặc thuốc vừa dùng, không ăn thêm.',
+      'Uống thuốc chống dị ứng (抗过敏药) mang theo, hoặc mua ở hiệu thuốc.',
+      'Khó thở, sưng môi hoặc lưỡi, chóng mặt: gọi 120 ngay, không tự đi xe.',
+      'Viết sẵn tên món hoặc thuốc dị ứng bằng chữ Hán trên điện thoại để đưa nhân viên xem.',
+    ],
+    phrases: [
+      { zh: '我对这个药过敏。', py: 'Wǒ duì zhège yào guòmǐn.', vi: 'Tôi dị ứng với thuốc này.' },
+      { zh: '我身上起了红疹。', py: 'Wǒ shēnshang qǐ le hóngzhěn.', vi: 'Người tôi nổi mẩn đỏ.' },
+      { zh: '我呼吸困难。', py: 'Wǒ hūxī kùnnan.', vi: 'Tôi khó thở.' },
+      { zh: '我对海鲜过敏。', py: 'Wǒ duì hǎixiān guòmǐn.', vi: 'Tôi dị ứng hải sản.' },
+      { zh: '请帮我叫救护车。', py: 'Qǐng bāng wǒ jiào jiùhùchē.', vi: 'Xin gọi giúp tôi xe cấp cứu.' },
+    ],
+  },
+  {
+    id: 'health-injury', group: 'health', title: 'Ngã, trẹo chân, chảy máu', icon: '🤕', kind: 'trouble',
+    signs: 'Đau và sưng ở chân hoặc tay, khớp không cử động được, chảy máu không cầm. Chữ hay gặp: 扭伤 (trẹo, bong gân), 出血 (chảy máu), 骨折 (gãy xương).',
+    steps: [
+      'Cầm máu: ấn chặt bằng khăn sạch, giữ chỗ bị thương cao hơn tim.',
+      'Trẹo chân: chườm lạnh 15–20 phút, không đi lại nhiều, băng ép nhẹ.',
+      'Mua băng gạc, miếng dán và thuốc sát trùng ở hiệu thuốc (药店).',
+      'Nghi gãy xương, chảy máu nhiều hoặc không đi được: gọi 120, hoặc nhờ khách sạn đưa đi bệnh viện. Giữ hóa đơn để đòi bảo hiểm.',
+    ],
+    phrases: [
+      { zh: '我摔倒了。', py: 'Wǒ shuāidǎo le.', vi: 'Tôi bị ngã.' },
+      { zh: '我的脚扭伤了。', py: 'Wǒ de jiǎo niǔshāng le.', vi: 'Chân tôi bị trẹo.' },
+      { zh: '我在流血。', py: 'Wǒ zài liúxuè.', vi: 'Tôi đang chảy máu.' },
+      { zh: '有创可贴吗？', py: 'Yǒu chuāngkětiē ma?', vi: 'Có băng dán vết thương không?' },
+      { zh: '请帮我包扎一下。', py: 'Qǐng bāng wǒ bāozhā yíxià.', vi: 'Xin băng bó giúp tôi.' },
+    ],
+  },
+  {
+    id: 'health-hospital', group: 'health', title: 'Đi bệnh viện: đăng ký khám, cấp cứu, trả tiền trước', icon: '🏥', kind: 'daily',
+    phrases: [
+      { zh: '我要挂号，看内科。', py: 'Wǒ yào guàhào, kàn nèikē.', vi: 'Tôi muốn đăng ký khám khoa nội.',
+        r: [ { zh: '好的，请先交钱。', py: 'Hǎo de, qǐng xiān jiāo qián.', vi: 'Được ạ, xin đóng tiền trước.' } ] },
+      { zh: '急诊在哪里？', py: 'Jízhěn zài nǎlǐ?', vi: 'Khoa cấp cứu ở đâu?',
+        r: [ { zh: '一直走，左边。', py: 'Yìzhí zǒu, zuǒbiān.', vi: 'Đi thẳng, bên trái.' } ] },
+      { zh: '要先交钱吗？', py: 'Yào xiān jiāo qián ma?', vi: 'Phải đóng tiền trước không?',
+        r: [ { zh: '要，先在窗口付款。', py: 'Yào, xiān zài chuāngkǒu fùkuǎn.', vi: 'Phải, trả tiền ở quầy trước.' } ] },
+      { zh: '我想看医生。', py: 'Wǒ xiǎng kàn yīshēng.', vi: 'Tôi muốn khám bác sĩ.' },
+      { zh: '医生会说英语吗？', py: 'Yīshēng huì shuō Yīngyǔ ma?', vi: 'Bác sĩ có nói tiếng Anh không?',
+        r: [ { zh: '不太会，可以用翻译软件。', py: 'Bú tài huì, kěyǐ yòng fānyì ruǎnjiàn.', vi: 'Không giỏi lắm, có thể dùng phần mềm dịch.' } ] },
+    ],
+  },
+  {
+    id: 'health-motion-sick', group: 'health', title: 'Say xe, say tàu', icon: '🚌', kind: 'trouble',
+    signs: 'Buồn nôn, chóng mặt, vã mồ hôi khi đi xe đường núi quanh co hoặc đi xe lâu. Chữ hay gặp: 晕车 (say xe), 恶心 (buồn nôn).',
+    steps: [
+      'Ngồi ghế trước xe hoặc giữa toa tàu, nhìn ra xa, không đọc sách hoặc cúi xem điện thoại.',
+      'Uống thuốc chống say (晕车药) khoảng 30 phút trước khi đi.',
+      'Mở cửa sổ lấy gió, ngậm kẹo gừng hoặc chanh.',
+      'Nếu xe dừng được thì xuống nghỉ vài phút. Nôn nhiều thì uống nước điện giải.',
+    ],
+    phrases: [
+      { zh: '我晕车了，请停一下车。', py: 'Wǒ yùnchē le, qǐng tíng yíxià chē.', vi: 'Tôi say xe, xin dừng xe một chút.' },
+      { zh: '我想吐。', py: 'Wǒ xiǎng tǔ.', vi: 'Tôi muốn nôn.' },
+      { zh: '请开一下窗户。', py: 'Qǐng kāi yíxià chuānghu.', vi: 'Xin mở cửa sổ một chút.' },
+      { zh: '可以给我一个袋子吗？', py: 'Kěyǐ gěi wǒ yí ge dàizi ma?', vi: 'Có thể cho tôi cái túi không?' },
+      { zh: '有晕车药吗？', py: 'Yǒu yùnchēyào ma?', vi: 'Có thuốc chống say không?' },
+    ],
+  },
+  {
+    id: 'sick', group: 'health', title: 'Ốm, đau bụng, sốt', icon: '🤒', kind: 'trouble',
+    signs: 'Thay đổi thời tiết, đồ ăn lạ.',
+    steps: [
+      'Mang theo thuốc quen dùng. Hiệu thuốc (药店) có biển chữ thập xanh.',
+      'Nặng thì nhờ khách sạn gọi xe đi bệnh viện. Cấp cứu gọi 120, công an 110.',
+      'Giữ hóa đơn khám chữa để đòi bảo hiểm.',
+    ],
+    phrases: [
+      { zh: '我不舒服。', py: 'Wǒ bù shūfu.', vi: 'Tôi thấy không khỏe.' },
+      { zh: '附近有药店吗？', py: 'Fùjìn yǒu yàodiàn ma?', vi: 'Gần đây có hiệu thuốc không?' },
+      { zh: '我发烧了。', py: 'Wǒ fāshāo le.', vi: 'Tôi bị sốt.' },
+      { zh: '我肚子疼。', py: 'Wǒ dùzi téng.', vi: 'Tôi đau bụng.' },
+      { zh: '请带我去医院。', py: 'Qǐng dài wǒ qù yīyuàn.', vi: 'Xin đưa tôi đến bệnh viện.' },
+    ],
+  },
+  {
+    id: 'altitude', group: 'health', title: 'Say độ cao trên Núi tuyết Ngọc Long', icon: '🏔', kind: 'trouble',
+    signs: 'Đỉnh cáp treo Công viên Sông băng cao khoảng 4.500 m: đau đầu, khó thở, chóng mặt, buồn nôn.',
+    steps: [
+      'Đêm trước ngủ đủ, không uống rượu. Trên núi đi chậm, không chạy, uống nước.',
+      'Mua bình oxy (氧气瓶) ở chân núi, hít khi thấy mệt.',
+      'Đau đầu nặng, khó thở, môi tím: xuống ngay, tìm trạm y tế (医务室). Cấp cứu gọi 120.',
+    ],
+    phrases: [
+      { zh: '我有高原反应。', py: 'Wǒ yǒu gāoyuán fǎnyìng.', vi: 'Tôi bị say độ cao.' },
+      { zh: '我头疼，喘不上气。', py: 'Wǒ tóuténg, chuǎn bu shàng qì.', vi: 'Tôi đau đầu, thở không nổi.' },
+      { zh: '哪里可以买氧气瓶？', py: 'Nǎlǐ kěyǐ mǎi yǎngqìpíng?', vi: 'Mua bình oxy ở đâu?' },
+      { zh: '我要马上下山。', py: 'Wǒ yào mǎshàng xiàshān.', vi: 'Tôi cần xuống núi ngay.' },
+      { zh: '医务室在哪里？', py: 'Yīwùshì zài nǎlǐ?', vi: 'Trạm y tế ở đâu?' },
+      { zh: '请叫救护车。', py: 'Qǐng jiào jiùhùchē.', vi: 'Xin gọi xe cấp cứu.' },
+    ],
+  },
+];

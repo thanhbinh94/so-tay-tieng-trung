@@ -1,0 +1,120 @@
+import { h, clear } from './lib/dom.js';
+import { isOpen, closeBigCard } from './views/bigcard.js';
+import { setOffline } from './views/common.js';
+import { backAction } from './lib/back.js';
+
+const TABS = [
+  { id: 's', label: 'Tình huống', icon: '💬', load: () => import('./views/scenarios.js') },
+  { id: 'p', label: 'Chỉ tay', icon: '👉', load: () => import('./views/point.js') },
+  { id: 'v', label: 'Từ vựng', icon: '📚', load: () => import('./views/vocab.js') },
+  { id: 'd', label: 'Từ điển', icon: '🔍', load: () => import('./views/dict.js') },
+  { id: 'm', label: 'Của tôi', icon: '⭐', load: () => import('./views/mine.js') },
+];
+
+const view = document.getElementById('view');
+const tabs = document.getElementById('tabs');
+const tabEls = new Map();
+for (const t of TABS) {
+  const a = h('a', { class: 'tab', href: '#/' + t.id, 'aria-label': t.label }, h('span', { class: 'tab-ico', 'aria-hidden': 'true' }, t.icon), h('span', { class: 'tab-label' }, t.label));
+  tabEls.set(t.id, a);
+  tabs.append(a);
+}
+
+// Capacitor (Android): the native Back button must walk the app's own history instead of exiting.
+const capApp = window.Capacitor?.Plugins?.App;
+if (capApp?.addListener) {
+  capApp.addListener('backButton', () => {
+    const a = backAction({ cardOpen: isOpen(), hash: location.hash });
+    if (a === 'close-card') closeBigCard();
+    else if (a === 'history-back') history.back();
+    else if (a === 'home') location.hash = '#/s';
+    else capApp.exitApp();
+  });
+}
+
+export function parse(hash) {
+  const parts = String(hash || '').replace(/^#\/?/, '').split('/').filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
+  const tab = TABS.find((t) => t.id === parts[0]) || TABS[0];
+  return { tab, params: parts.slice(1) };
+}
+
+let token = 0;
+async function route() {
+  if (isOpen()) closeBigCard(true);
+  const my = ++token;
+  const { tab, params } = parse(location.hash);
+  for (const [id, a] of tabEls) { a.classList.toggle('on', id === tab.id); if (id === tab.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  try {
+    const mod = await tab.load();
+    if (my !== token) return;
+    clear(view);
+    mod.render(view, params);
+    window.scrollTo(0, 0);
+  } catch (e) {
+    if (my !== token) return;
+    clear(view);
+    view.append(h('p', { class: 'note err' }, 'Không mở được mục này. Hãy tắt và mở lại app.'));
+    console.error(e);
+  }
+}
+
+window.addEventListener('hashchange', route);
+route();
+
+// ---- offline: service worker, "ready" flag, and taking over a new version at a quiet moment ----
+const PREFIX = 'sotay-';
+
+// Version of a sotay-* cache that holds the completion marker, or ''.
+async function readyVersion(scope) {
+  try {
+    const marker = new URL('__complete__', scope).href;
+    for (const k of await caches.keys()) {
+      if (k.startsWith(PREFIX) && (await (await caches.open(k)).match(marker))) return k.slice(PREFIX.length);
+    }
+  } catch { /* ignore */ }
+  return '';
+}
+
+function startServiceWorker() {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  const home = () => parse(location.hash).params.length === 0 && !isOpen();
+
+  const tryUpdate = (reg) => {
+    if (reg.waiting && navigator.serviceWorker.controller && home()) reg.waiting.postMessage({ type: 'skip-waiting' });
+  };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController && !navigator.serviceWorker.controller) return;
+    if (!hadController) { refreshReady(); return; } // first install claimed the page: nothing to reload
+    let again = false;
+    try { again = Date.now() - Number(sessionStorage.getItem('sotay-reload') || 0) < 15000; } catch { /* ignore */ }
+    if (reloaded || again) return; // never loop
+    reloaded = true;
+    try { sessionStorage.setItem('sotay-reload', String(Date.now())); } catch { /* ignore */ }
+    location.reload();
+  });
+
+  let regRef = null;
+  const refreshReady = async () => {
+    if (!regRef) return;
+    const v = await readyVersion(regRef.scope);
+    setOffline(!!v, v);
+  };
+
+  navigator.serviceWorker.register('sw.js').then(async (reg) => {
+    regRef = reg;
+    const watch = (w) => w.addEventListener('statechange', () => { if (w.state === 'installed' || w.state === 'activated') { tryUpdate(reg); refreshReady(); } });
+    reg.addEventListener('updatefound', () => reg.installing && watch(reg.installing));
+    if (reg.installing) watch(reg.installing);
+    window.addEventListener('hashchange', () => tryUpdate(reg));
+    tryUpdate(reg);
+    await navigator.serviceWorker.ready;
+    await refreshReady();
+    // The first install may still be filling its cache when "ready" resolves; look again for a while.
+    for (let i = 0; i < 40 && !(await readyVersion(reg.scope)); i++) await new Promise((r) => setTimeout(r, 3000));
+    await refreshReady();
+  }).catch(() => {});
+}
+
+if (window.Capacitor) setOffline(true, ''); // data ships inside the APK
+else if ('serviceWorker' in navigator && location.protocol !== 'file:') startServiceWorker();

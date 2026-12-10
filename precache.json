@@ -1,0 +1,202 @@
+{
+ "version": "7097c3a17792",
+ "bytes": 24717888,
+ "files": [
+  {
+   "path": "app.css",
+   "hash": "ba49d29238cd9f8d"
+  },
+  {
+   "path": "app.js",
+   "hash": "64459066256b1a83"
+  },
+  {
+   "path": "audio/index.json",
+   "hash": "819229683d1406cf"
+  },
+  {
+   "path": "audio/pack-0.bin",
+   "hash": "141cb5875cc09ae3"
+  },
+  {
+   "path": "audio/pack-1.bin",
+   "hash": "847c6165da2dfc5c"
+  },
+  {
+   "path": "audio/pack-2.bin",
+   "hash": "2e1f03d601b400ef"
+  },
+  {
+   "path": "data/groups.js",
+   "hash": "3fe5f5383baedc1a"
+  },
+  {
+   "path": "data/index.js",
+   "hash": "b9a455db268bd872"
+  },
+  {
+   "path": "data/point.js",
+   "hash": "cfacc721aac7593b"
+  },
+  {
+   "path": "data/sc-airport.js",
+   "hash": "1a75000cd952c1bb"
+  },
+  {
+   "path": "data/sc-ask.js",
+   "hash": "69c403e14cac0a3f"
+  },
+  {
+   "path": "data/sc-food.js",
+   "hash": "36ecf5230cf90c42"
+  },
+  {
+   "path": "data/sc-health.js",
+   "hash": "03dbb6a223fbcfc1"
+  },
+  {
+   "path": "data/sc-hotel.js",
+   "hash": "e166c18b0f7e4b93"
+  },
+  {
+   "path": "data/sc-pay.js",
+   "hash": "b1d3984138f71e18"
+  },
+  {
+   "path": "data/sc-phone.js",
+   "hash": "f898346bb257a375"
+  },
+  {
+   "path": "data/sc-ride.js",
+   "hash": "de7e39e240e0d2d5"
+  },
+  {
+   "path": "data/sc-shop.js",
+   "hash": "16aa71e33f40eedf"
+  },
+  {
+   "path": "data/sc-sight.js",
+   "hash": "b2356827a471bf37"
+  },
+  {
+   "path": "data/sc-sos.js",
+   "hash": "1c7b097752ae0fe5"
+  },
+  {
+   "path": "data/sc-train.js",
+   "hash": "b4b227da9d3f37ca"
+  },
+  {
+   "path": "data/signs.js",
+   "hash": "c7344f73db14c895"
+  },
+  {
+   "path": "data/stages.js",
+   "hash": "fb9fb82196d83efa"
+  },
+  {
+   "path": "data/vocab-1.js",
+   "hash": "a258e8ee72387b8b"
+  },
+  {
+   "path": "data/vocab-2.js",
+   "hash": "27f3ff1abd5d3d33"
+  },
+  {
+   "path": "dict-worker.js",
+   "hash": "0eabbe62a7c6c9c1"
+  },
+  {
+   "path": "dict/dict.txt",
+   "hash": "6b5181134ebc6c57"
+  },
+  {
+   "path": "dict/meta.json",
+   "hash": "f70d76a9842f4a0c"
+  },
+  {
+   "path": "icons/icon-1024.png",
+   "hash": "1c3c8c3ab7a578fd"
+  },
+  {
+   "path": "icons/icon-180.png",
+   "hash": "de78b372ba3b9279"
+  },
+  {
+   "path": "icons/icon-192.png",
+   "hash": "f8cc27d976bc9fde"
+  },
+  {
+   "path": "icons/icon-512.png",
+   "hash": "7f97234ce72705bb"
+  },
+  {
+   "path": "icons/icon-maskable-512.png",
+   "hash": "236995da152a8411"
+  },
+  {
+   "path": "index.html",
+   "hash": "ecbab3e6dddd525d"
+  },
+  {
+   "path": "lib/audio.js",
+   "hash": "936e901b078db386"
+  },
+  {
+   "path": "lib/back.js",
+   "hash": "51f30f169aea59d5"
+  },
+  {
+   "path": "lib/dom.js",
+   "hash": "cefb70ce08f6b62f"
+  },
+  {
+   "path": "lib/scsearch.js",
+   "hash": "0ab02dc2fdb87d16"
+  },
+  {
+   "path": "lib/search.js",
+   "hash": "20d7fd02f8bcfb43"
+  },
+  {
+   "path": "lib/store.js",
+   "hash": "b593c0786fbb1f9a"
+  },
+  {
+   "path": "lib/text.js",
+   "hash": "c3231ab5acff59f9"
+  },
+  {
+   "path": "manifest.webmanifest",
+   "hash": "e5257746d7d1752c"
+  },
+  {
+   "path": "views/bigcard.js",
+   "hash": "675dd8dfb6461113"
+  },
+  {
+   "path": "views/common.js",
+   "hash": "d47a8e0838519eb8"
+  },
+  {
+   "path": "views/dict.js",
+   "hash": "87772c0960c23788"
+  },
+  {
+   "path": "views/mine.js",
+   "hash": "c935b5e5c7b2bc99"
+  },
+  {
+   "path": "views/point.js",
+   "hash": "c5a3758df14cddd5"
+  },
+  {
+   "path": "views/scenarios.js",
+   "hash": "fce0c629f2904fea"
+  },
+  {
+   "path": "views/vocab.js",
+   "hash": "3003e5380a95142f"
+  }
+ ]
+}
