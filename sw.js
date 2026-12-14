@@ -2,7 +2,7 @@
 // so it works from /so_tay/ on the local server and from any sub-folder of a static HTTPS host.
 // (Inside Capacitor the app never registers it.)
 // The next line is rewritten by so_tay/tools/make-precache.mjs: every release is a different worker.
-const VERSION = '9d9054808d5c';
+const VERSION = '14b81c8b0073';
 const PREFIX = 'sotay-';
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope; // always ends with "/"

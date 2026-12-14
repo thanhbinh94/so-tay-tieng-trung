@@ -67,4 +67,11 @@ export default [
     'Ở chợ có thể trả giá. Hãy trả giá nhẹ nhàng và cười thân thiện.',
     'Thường không cần boa (tiền tip) ở nhà hàng hay khách sạn.',
   ] },
+  { id: 'g-tips', icon: '💡', title: 'Gợi ý cho lịch trình', lines: [
+    'Đi chậm: mỗi ngày chỉ cần một hai điểm chính, đừng thêm điểm mới vào lịch.',
+    'Nhĩ Hải (Đại Lý): chừa khoảng 30 phút ngồi yên ven hồ, uống cà phê nghỉ chân.',
+    'Cổ thành Lệ Giang: thuê trang phục truyền thống rồi đi vào các phố nhỏ, vắng hơn trục chính.',
+    'Núi tuyết Ngọc Long: đi sớm để kịp nắng sớm trên đỉnh; mặc đồ ấm nhất bạn có.',
+    'Vân Sam Bình (云杉坪, Yúnshān Píng): đồng cỏ nhìn lên núi tuyết, hợp khi còn sức hoặc cáp treo lớn không chạy.',
+  ] },
 ];

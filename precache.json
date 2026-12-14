@@ -1,6 +1,6 @@
 {
- "version": "9d9054808d5c",
- "bytes": 28640149,
+ "version": "14b81c8b0073",
+ "bytes": 28640924,
  "files": [
   {
    "path": "app.css",
@@ -44,7 +44,7 @@
   },
   {
    "path": "data/places-general.js",
-   "hash": "6190ad5c4a2938f8"
+   "hash": "08156496f12325b0"
   },
   {
    "path": "data/places.js",
