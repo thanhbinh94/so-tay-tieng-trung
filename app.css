@@ -141,3 +141,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pl-city ul.info { margin: 0 0 10px; padding-left: 20px; }
 .phrase .note { color: var(--sub); font-size: .85rem; }
 .phrase.hl, .pl-city.hl { outline: 3px solid var(--accent); background: var(--soft); }
+.price-in { font-size: 1.6rem; }
+.price-out { text-align: center; }
+.price-big { font-size: 3rem; font-weight: 800; }

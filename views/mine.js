@@ -1,7 +1,7 @@
 import { h, clear } from '../lib/dom.js';
 import * as store from '../lib/store.js';
 import { openBigCard } from './bigcard.js';
-import { speakBtn, offline } from './common.js';
+import { speakBtn, offline, toast } from './common.js';
 
 function favRow(f, repaint) {
   return h('div', { class: 'phrase' },
@@ -26,6 +26,9 @@ function cardForm(card, done) {
   } }, title, zh, note, err,
   h('div', { class: 'btn-row' }, h('button', { type: 'submit', class: 'btn primary' }, 'Lưu thẻ'), h('button', { type: 'button', class: 'btn', onclick: () => done() }, 'Hủy')));
 }
+
+// Preset for the "we got separated" card: the user adds the other person's number after the colon.
+const LOST = { title: 'Lạc nhau: xin gọi giúp số này', zh: '我和同伴走散了，请帮我打这个电话：+84 ', note: 'Điền số của người đi cùng vào cuối dòng chữ Trung. Điểm hẹn nếu lạc: …' };
 
 function showCard(c) {
   openBigCard({ zh: c.zh || c.title, vi: c.zh ? c.title : '', note: c.note });
@@ -62,6 +65,20 @@ export function render(root, params = []) {
     }
   };
 
+  // Move private cards to the other phone: copy the text here, send it by any chat app, paste and import there.
+  const xfer = h('textarea', { class: 'field', rows: '3', placeholder: 'Dán đoạn chữ lấy từ máy kia vào đây rồi bấm Nhập', 'aria-label': 'Đoạn chữ chứa các thẻ' });
+  const xferBox = h('div', { class: 'box' },
+    h('p', { class: 'note small' }, 'Để hai máy có cùng thẻ: bấm Xuất, gửi đoạn chữ sang máy kia (Zalo, AirDrop…), ở máy kia dán vào và bấm Nhập. Cũng dùng để sao lưu.'),
+    xfer,
+    h('div', { class: 'btn-row' },
+      h('button', { type: 'button', class: 'btn', onclick: () => {
+        xfer.value = store.exportCards(); xfer.select();
+        (navigator.clipboard?.writeText(xfer.value) || Promise.reject()).then(() => toast('Đã sao chép'), () => toast('Hãy tự sao chép đoạn chữ trong ô'));
+      } }, 'Xuất'),
+      h('button', { type: 'button', class: 'btn', onclick: () => {
+        try { const n = store.importCards(xfer.value); xfer.value = ''; paintCards(); toast('Đã nhập ' + n + ' thẻ'); } catch { toast('Đoạn chữ không đúng. Hãy dán nguyên đoạn đã xuất.'); }
+      } }, 'Nhập')));
+
   const ver = h('span', {}, '…');
   const offNote = h('p', { class: 'note offline' });
   const paintOffline = () => {
@@ -80,7 +97,9 @@ export function render(root, params = []) {
     offNote,
     h('h2', {}, 'Đã lưu'), favBox,
     h('h2', {}, 'Thẻ riêng'), h('p', { class: 'note small' }, 'Chỉ lưu trên máy này, không gửi đi đâu.'), cardBox, formBox,
-    h('button', { type: 'button', class: 'btn primary wide', onclick: () => openForm(null) }, '+ Thêm thẻ'),
+    h('button', { type: 'button', class: 'btn primary wide', onclick: () => openForm(null) }, '+ Thêm thẻ (vd: khách sạn từng đêm)'),
+    h('button', { type: 'button', class: 'btn wide', onclick: () => openForm(LOST) }, '+ Thẻ "lạc nhau"'),
+    xferBox,
     h('h2', {}, 'Giới thiệu'),
     h('div', { class: 'box about' },
       h('p', {}, 'Từ điển: CVDICT của Phong Phan, giấy phép CC BY-SA 4.0, dựa trên CC-CEDICT.'),

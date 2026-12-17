@@ -1,14 +1,14 @@
 {
- "version": "14b81c8b0073",
- "bytes": 28640924,
+ "version": "1a2c922232f6",
+ "bytes": 28647557,
  "files": [
   {
    "path": "app.css",
-   "hash": "67b912d4094bb72d"
+   "hash": "b5bb334c9d2b8386"
   },
   {
    "path": "app.js",
-   "hash": "4538f739e965f8ed"
+   "hash": "ce4d5b5115437288"
   },
   {
    "path": "audio/index.json",
@@ -188,11 +188,15 @@
   },
   {
    "path": "lib/back.js",
-   "hash": "5526e7941edfe180"
+   "hash": "7d31e66177c7d5e2"
   },
   {
    "path": "lib/dom.js",
    "hash": "cefb70ce08f6b62f"
+  },
+  {
+   "path": "lib/price.js",
+   "hash": "c2abd8c81e6c137a"
   },
   {
    "path": "lib/scsearch.js",
@@ -204,7 +208,7 @@
   },
   {
    "path": "lib/store.js",
-   "hash": "00d0f5e1dc9aa0f0"
+   "hash": "0847ff5ac5a37144"
   },
   {
    "path": "lib/text.js",
@@ -232,7 +236,7 @@
   },
   {
    "path": "views/mine.js",
-   "hash": "d484d386c83d79ad"
+   "hash": "cab60e134d45d5c8"
   },
   {
    "path": "views/places.js",
@@ -243,8 +247,12 @@
    "hash": "252e031569b163ca"
   },
   {
+   "path": "views/price.js",
+   "hash": "cab58cf2c07cf3f5"
+  },
+  {
    "path": "views/scenarios.js",
-   "hash": "b99e8b42063d84b2"
+   "hash": "66e8e43ca9b74f43"
   },
   {
    "path": "views/vocab.js",
