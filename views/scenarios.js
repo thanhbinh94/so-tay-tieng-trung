@@ -1,9 +1,9 @@
-import { PLACES, GROUPS, SCENARIOS, STAGES } from '../data/index.js';
+import { SPECIALS, PLACES, GROUPS, SCENARIOS, STAGES } from '../data/index.js';
 import { stripVi, stripTone, hasHan } from '../lib/text.js';
 import { createScenarioSearch, createPlaceSearch } from '../lib/scsearch.js';
 import { h, clear } from '../lib/dom.js';
 import { openBigCard } from './bigcard.js';
-import { speakBtn, starBtn, phraseKey, backLink, emptyNote } from './common.js';
+import { speakBtn, starBtn, phraseKey, backLink, emptyNote, offlineBox } from './common.js';
 
 const search = createScenarioSearch({ stripVi, stripTone, hasHan });
 const searchPlaces = createPlaceSearch({ stripVi, stripTone, hasHan });
@@ -38,13 +38,15 @@ function renderHome(root) {
       const q = box.value;
       const found = search(SCENARIOS, q);
       const spots = searchPlaces(PLACES.cities, q);
+      const goods = SPECIALS.flatMap((g) => searchPlaces([{ zh: '', py: '', vi: '', places: g.items }], q, 6).map((r) => ({ g, i: r.place })));
       main.hidden = !!q.trim();
       results.hidden = !q.trim();
       clear(results);
       if (q.trim()) {
-        if (!found.length && !spots.length) results.append(emptyNote('Không thấy. Thử từ khác, tiếng Việt không dấu hoặc pinyin.'));
+        if (!found.length && !spots.length && !goods.length) results.append(emptyNote('Không thấy. Thử từ khác, tiếng Việt không dấu hoặc pinyin.'));
         for (const f of found) results.append(scenarioRow(f.sc, f.hit && f.hit.zh));
         for (const s of spots) { const o = s.place || s.city; results.append(h('a', { class: 'row link', href: '#/l/' + o.id }, h('span', { class: 'grow' }, h('span', { class: 'title' }, '📍 ' + o.vi + ' — ' + o.zh)))); }
+        for (const { g, i } of goods) results.append(h('a', { class: 'row link', href: `#/t/${g.id}/${encodeURIComponent(i.zh)}` }, h('span', { class: 'grow' }, h('span', { class: 'title' }, `${g.icon} ${i.vi} — ${i.zh}`))));
       }
     },
   });
@@ -70,7 +72,7 @@ function renderHome(root) {
     const n = SCENARIOS.filter((s) => s.group === g.id).length;
     return h('a', { class: 'tile', href: '#/s/g/' + g.id }, h('span', { class: 'big-ico' }, g.icon), h('span', { class: 'tile-title' }, g.title), h('span', { class: 'sub' }, n + ' tình huống'));
   })));
-  root.append(h('a', { class: 'sos-btn', href: '#/e' }, '🆘 Khẩn cấp · 110 · 120 · 119'), h('a', { class: 'sos-btn places-btn', href: '#/l' }, '🗺️ Địa danh & cần biết'), h('a', { class: 'sos-btn places-btn', href: '#/c' }, '🧮 Máy tính giá'), h('h1', {}, 'Tình huống'), box, results, main);
+  root.append(offlineBox(true), h('a', { class: 'sos-btn', href: '#/e' }, '🆘 Khẩn cấp · 110 · 120 · 119'), h('a', { class: 'sos-btn places-btn', href: '#/l' }, '🗺️ Địa danh & cần biết'), h('a', { class: 'sos-btn places-btn', href: '#/t' }, '🍜 Món ăn, quả, bánh, đặc sản, hoa'), h('a', { class: 'sos-btn places-btn', href: '#/c' }, '🧮 Máy tính giá'), h('h1', {}, 'Tình huống'), box, results, main);
 }
 
 function renderGroup(root, gid) {
@@ -83,7 +85,7 @@ function renderGroup(root, gid) {
 function renderScenario(root, id) {
   const sc = byId.get(id);
   if (!sc) return renderHome(root);
-  root.append(backLink('#/s/g/' + sc.group, GROUPS.find((g) => g.id === sc.group)?.title || 'Quay lại'), h('h1', {}, (sc.icon || '') + ' ' + sc.title));
+  root.append(backLink('#/s/g/' + sc.group, GROUPS.find((g) => g.id === sc.group)?.title || 'nhóm'), h('h1', {}, (sc.icon || '') + ' ' + sc.title));
   if (sc.kind === 'trouble') {
     if (sc.signs) root.append(h('section', { class: 'box signs' }, h('h2', {}, 'Dấu hiệu'), h('p', {}, sc.signs)));
     if (sc.steps?.length) root.append(h('section', { class: 'box steps' }, h('h2', {}, 'Làm gì'), h('ol', {}, sc.steps.map((s) => h('li', {}, s)))));

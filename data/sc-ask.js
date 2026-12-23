@@ -106,7 +106,7 @@ export default [
   {
     id: 'ask-write-down', group: 'ask', title: 'Xin viết ra giấy, nói chậm, nói vào điện thoại', icon: '📝', kind: 'daily',
     phrases: [
-      { zh: '请你写下来，好吗？', py: 'Qǐng nǐ xiě xiàlái, hǎo ma?', vi: 'Xin bạn viết ra giấy, được không?', en: 'Could you write it down, please?',
+      { zh: '请你写下来，好吗？', py: 'Qǐng nǐ xiě xiàlai, hǎo ma?', vi: 'Xin bạn viết ra giấy, được không?', en: 'Could you write it down, please?',
         r: [ { zh: '好的。', py: 'Hǎo de.', vi: 'Được.', en: 'OK.' } ] },
       { zh: '请说慢一点。', py: 'Qǐng shuō màn yìdiǎn.', vi: 'Xin nói chậm một chút.', en: 'Please speak more slowly.' },
       { zh: '我听不懂。', py: 'Wǒ tīng bu dǒng.', vi: 'Tôi không hiểu.', en: 'I don\'t understand.' },

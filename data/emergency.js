@@ -17,6 +17,8 @@ export default {
     addressZh: '',
     source: '',
   },
+  // Shown in the footer of the official site of the Vietnamese embassy in Beijing (read 23/12/2026).
+  hotline: { phone: '+84 981 84 84 84', title: 'Tổng đài bảo hộ công dân, Bộ Ngoại giao Việt Nam', source: 'vnembassy-beijing.mofa.gov.vn' },
   words: [
     { zh: '救命！', py: 'Jiùmìng!', vi: 'Cứu với!', en: 'Help!', tip: 'Mẹo nhớ: 救命 là "cứu mệnh", cứu mạng: kêu khi cần giúp gấp.' },
     { zh: '警察', py: 'Jǐngchá', vi: 'Công an', en: 'Police', tip: 'Mẹo nhớ: 警察 là "cảnh sát" trong từ Hán Việt.' },
@@ -31,7 +33,7 @@ export default {
     { zh: '这里疼。', py: 'Zhèlǐ téng.', vi: 'Chỗ này đau.', en: 'It hurts here.', tip: 'Mẹo nhớ: vừa nói vừa chỉ tay vào chỗ đau.' },
     { zh: '厕所', py: 'Cèsuǒ', vi: 'Nhà vệ sinh', en: 'Toilet', tip: 'Mẹo nhớ: tìm chữ 厕所 trên cửa, thường có biểu tượng người.' },
     { zh: '我是越南人。', py: 'Wǒ shì Yuènánrén.', vi: 'Tôi là người Việt Nam.', en: 'I\'m Vietnamese.', tip: 'Mẹo nhớ: 越南 là chữ Hán của "Việt Nam".' },
-    { zh: '请写下来。', py: 'Qǐng xiě xiàlái.', vi: 'Xin viết ra giấy.', en: 'Please write it down.', tip: 'Mẹo nhớ: đưa bút và giấy cho họ, rồi chỉ vào giấy.' },
+    { zh: '请写下来。', py: 'Qǐng xiě xiàlai.', vi: 'Xin viết ra giấy.', en: 'Please write it down.', tip: 'Mẹo nhớ: đưa bút và giấy cho họ, rồi chỉ vào giấy.' },
     { zh: '哪里？', py: 'Nǎlǐ?', vi: 'Ở đâu?', en: 'Where?', tip: 'Mẹo nhớ: đưa địa chỉ hoặc ảnh nơi cần đến, chỉ vào rồi hỏi 哪里.' },
     { zh: '这个', py: 'Zhège', vi: 'Cái này', en: 'This', tip: 'Mẹo nhớ: chỉ tay vào món đồ bạn muốn rồi nói "zhège".' },
     { zh: '停！', py: 'Tíng!', vi: 'Dừng lại!', en: 'Stop!', tip: 'Mẹo nhớ: 停 là "đình", như đình chỉ, dừng lại.' },

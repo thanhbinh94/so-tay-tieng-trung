@@ -1,0 +1,70 @@
+import { SPECIALS, REGIONS } from '../data/index.js';
+import IMG from '../data/specials-img.js';
+import { stripVi, stripTone, hasHan } from '../lib/text.js';
+import { createPlaceSearch } from '../lib/scsearch.js';
+import { h, clear } from '../lib/dom.js';
+import { openBigCard } from './bigcard.js';
+import { speakBtn, starBtn, phraseKey, backLink, emptyNote } from './common.js';
+
+const WANT = { zh: '我要这个。', py: 'Wǒ yào zhège.', vi: 'Tôi lấy cái này.' };
+const search = createPlaceSearch({ stripVi, stripTone, hasHan });
+const find = (items, q) => search([{ zh: '', py: '', vi: '', places: items }], q, items.length).map((r) => r.place);
+
+// Kept while the app is open, so Back returns to the same list.
+const pick = { region: '', jan: false };
+
+function row(g, i) {
+  const im = IMG[i.zh];
+  const src = im && 'img/' + im.file;
+  return h('div', { class: 'phrase sp-row', id: 'sp-' + i.zh },
+    h('button', { type: 'button', class: 'phrase-main', onclick: () => openBigCard({ zh: i.zh, py: i.py, vi: i.vi, en: i.en, lead: WANT, img: src, note: i.note + (im ? `\nẢnh minh họa: ${im.by}, ${im.lic}` : '') }) },
+      src ? h('img', { class: 'sp-img', src, alt: i.vi, loading: 'lazy', width: 400, height: 300 }) : h('span', { class: 'sp-img none' }, 'Chưa có ảnh'),
+      h('span', { class: 'zh small', lang: 'zh-CN' }, i.zh), h('span', { class: 'py' }, i.py), h('span', { class: 'vi' }, i.vi),
+      i.jan ? h('span', { class: 'sp-jan' }, 'Có vào tháng 1') : null,
+      h('span', { class: 'note' }, i.note)),
+    h('div', { class: 'phrase-tools' }, speakBtn(i.zh), starBtn({ k: phraseKey(i.zh), zh: i.zh, py: i.py, vi: i.vi, en: i.en })));
+}
+
+export function render(root, params = []) {
+  const g = SPECIALS.find((x) => x.id === params[0]) || SPECIALS[0];
+  const hasJan = g.items.some((i) => i.jan);
+  const chips = h('div', { class: 'chips sp-scroll' });
+  const list = h('div', {});
+  const chip = (on, text, onclick) => h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', onclick }, text);
+  const box = h('input', { type: 'search', class: 'search', placeholder: 'Tìm trong ' + g.title.toLowerCase() + '…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Tìm đặc sản', oninput: () => paint() });
+  const paint = () => {
+    const set = (o) => () => { Object.assign(pick, o); paint(); };
+    const x = chips.scrollLeft;
+    clear(chips);
+    if (hasJan) chips.append(chip(pick.jan, '📅 Có vào tháng 1', set({ jan: !pick.jan })));
+    chips.append(chip(!pick.region, 'Tất cả', set({ region: '' })),
+      ...REGIONS.filter((r) => g.items.some((i) => i.region === r.id)).map((r) => chip(pick.region === r.id, r.icon + ' ' + r.title.replace(/ \(.*/, ''), set({ region: r.id }))));
+    chips.scrollLeft = x;
+    let items = box.value.trim() ? find(g.items, box.value) : g.items;
+    if (pick.region) items = items.filter((i) => i.region === pick.region);
+    if (pick.jan && hasJan) items = items.filter((i) => i.jan);
+    clear(list);
+    if (!items.length) list.append(emptyNote('Không có mục nào khớp. Thử bỏ bớt bộ lọc.'));
+    for (const r of REGIONS) {
+      const part = items.filter((i) => i.region === r.id);
+      if (part.length) list.append(h('h2', {}, `${r.icon} ${r.title} (${part.length})`), h('div', { class: 'list' }, part.map((i) => row(g, i))));
+    }
+  };
+  // A link to one item must be able to scroll to it, whatever was filtered before.
+  if (params[1]) Object.assign(pick, { region: '', jan: false });
+  paint();
+  root.append(backLink('#/s', 'Tình huống'), h('h1', {}, '🍜 Đặc sản theo vùng'),
+    h('div', { class: 'chips sp-cats sp-scroll' }, SPECIALS.map((x) => h('a', { class: 'chip' + (x === g ? ' on' : ''), href: '#/t/' + x.id }, `${x.icon} ${x.title} (${x.items.length})`))),
+    h('p', { class: 'note' }, 'Chạm vào món để đưa cho người bán xem. Vùng là nơi nổi tiếng nhất; mùa vụ chỉ để tham khảo.'),
+    box, h('h2', {}, 'Lọc theo vùng'), chips, list,
+    h('p', { class: 'note' }, 'Trước khi mang thịt, phô mai, hoa quả, hoa tươi hoặc hạt về nước, hãy hỏi quy định kiểm dịch.'));
+}
+
+export function afterScroll(params = []) {
+  document.querySelector('.sp-cats .on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  const target = params[1] && document.getElementById('sp-' + params[1]);
+  if (!target) return;
+  target.scrollIntoView({ block: 'center' });
+  target.classList.add('hl');
+  setTimeout(() => target.classList.remove('hl'), 2500);
+}

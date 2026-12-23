@@ -4,7 +4,7 @@ export default [
     id: 'pay', group: 'pay', title: 'Không thanh toán được bằng Alipay hoặc WeChat', icon: '💸', kind: 'trouble',
     signs: 'Mã báo lỗi, thẻ quốc tế bị từ chối, quán chỉ nhận ví nội địa.',
     steps: [
-      'Thử ví còn lại (Alipay ↔ WeChat), hoặc đưa mã của mình cho người bán quét.',
+      'Thử ví còn lại (Alipay hoặc WeChat), hoặc đưa mã của mình cho người bán quét.',
       'Luôn mang khoảng 500–1.000 NDT tiền mặt, tiền lẻ.',
       'Kiểm tra hạn mức thẻ và bật thanh toán quốc tế trước khi đi.',
     ],

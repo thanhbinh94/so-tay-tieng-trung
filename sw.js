@@ -2,7 +2,7 @@
 // so it works from /so_tay/ on the local server and from any sub-folder of a static HTTPS host.
 // (Inside Capacitor the app never registers it.)
 // The next line is rewritten by so_tay/tools/make-precache.mjs: every release is a different worker.
-const VERSION = '1a2c922232f6';
+const VERSION = 'f3491bc3b839';
 const PREFIX = 'sotay-';
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope; // always ends with "/"
@@ -29,6 +29,20 @@ async function oldHashes(key) {
   } catch { return null; }
 }
 
+// Never trust the HTTP cache: 'reload' makes every download come from the network. Three tries per file.
+async function download(url, path) {
+  for (let tries = 1; ; tries++) {
+    try {
+      const r = await fetch(new Request(url, { cache: 'reload' }));
+      if (!r.ok) throw new Error(path + ' ' + r.status);
+      return await clean(r);
+    } catch (e) {
+      if (tries === 3) throw e;
+      await new Promise((ok) => setTimeout(ok, 1000 * tries));
+    }
+  }
+}
+
 async function fill(manifest) {
   const cache = await caches.open(NAME);
   const olds = [];
@@ -39,15 +53,13 @@ async function fill(manifest) {
   for (let i = 0; i < files.length; i += BATCH) {
     await Promise.all(files.slice(i, i + BATCH).map(async ({ path, hash }) => {
       const url = new URL(path, SCOPE);
+      if (await cache.match(url)) return; // left by an earlier, interrupted install of this same release
       for (const o of olds) {
         if (o.hs.get(path) !== hash) continue;
         const hit = await (await caches.open(o.key)).match(url);
         if (hit) { await cache.put(url, hit); return; }
       }
-      // Never trust the HTTP cache: 'reload' makes every download come from the network.
-      const r = await fetch(new Request(url, { cache: 'reload' }));
-      if (!r.ok) throw new Error(path + ' ' + r.status);
-      await cache.put(url, await clean(r));
+      await cache.put(url, await download(url, path));
     }));
   }
   await cache.put(MANIFEST, new Response(JSON.stringify(manifest), { headers: { 'content-type': 'application/json' } }));
@@ -62,13 +74,8 @@ self.addEventListener('install', (event) => {
     // The server serves a different release than this worker: a stale deploy, try again later.
     if (manifest.version !== VERSION) throw new Error('version mismatch ' + manifest.version + ' vs ' + VERSION);
     if (await caches.has(NAME) && (await (await caches.open(NAME)).match(MARKER))) return;
-    try {
-      await fill(manifest);
-    } catch (e) {
-      // Delete only the new, incomplete cache; the active one is never touched.
-      await caches.delete(NAME);
-      throw e;
-    }
+    // On failure the partial cache stays, so the next try continues; without MARKER it never counts as ready.
+    await fill(manifest);
   })());
 });
 

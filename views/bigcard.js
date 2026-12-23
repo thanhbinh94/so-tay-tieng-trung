@@ -57,7 +57,7 @@ window.addEventListener('popstate', () => {
   if (overlay) closeBigCard(true);
 });
 
-// opts: { emoji?, zh, py?, vi?, note?, en?, extra?: {zh,py,vi,en}, lead?: {zh,py,vi} (a fixed line shown above the name) }
+// opts: { emoji?, img? (photo path), zh, say? (spoken instead of zh), py?, vi?, note?, en?, extra?: {zh,py,vi,en}, lead?: {zh,py,vi} (a fixed line shown above the name) }
 export function openBigCard(opts) {
   if (overlay) closeBigCard(true);
   const zhEl = h('div', { class: 'bc-zh', lang: 'zh-CN' }, opts.zh);
@@ -70,12 +70,13 @@ export function openBigCard(opts) {
   const parts = [
     lead,
     opts.emoji ? h('div', { class: 'bc-emoji', 'aria-hidden': 'true' }, opts.emoji) : null,
+    opts.img ? h('img', { class: 'bc-img', src: opts.img, alt: '' }) : null,
     zhBox,
     opts.py ? h('div', { class: 'bc-py' }, opts.py) : null,
     opts.vi ? h('div', { class: 'bc-vi' }, opts.vi) : null,
     opts.en ? h('div', { class: 'bc-en', lang: 'en' }, opts.en) : null,
     opts.note ? h('div', { class: 'bc-note' }, opts.note) : null,
-    opts.zh ? h('div', { class: 'bc-actions' }, speakBtn(opts.zh, 'big')) : null,
+    opts.zh ? h('div', { class: 'bc-actions' }, speakBtn(opts.say || opts.zh, 'big')) : null,
   ];
   if (opts.extra) {
     parts.push(h('div', { class: 'bc-extra' },
@@ -92,7 +93,7 @@ export function openBigCard(opts) {
   document.body.classList.add('noscroll');
   gen++;
   history.pushState({ bigcard: 1 }, '');
-  const big = opts.emoji ? 0.2 : 0.3;
+  const big = opts.emoji || opts.img ? 0.2 : 0.3;
   fit(zhEl, Math.min(Math.round(window.innerWidth * big * 1.6), 220), 28);
   acquire();
 }

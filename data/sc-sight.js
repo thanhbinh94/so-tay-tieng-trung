@@ -126,4 +126,14 @@ export default [
         r: [ { zh: '不知道，要看天气。', py: 'Bù zhīdào, yào kàn tiānqì.', vi: 'Không biết, phải xem thời tiết.', en: 'I don\'t know, it depends on the weather.' } ] },
     ],
   },
+  {
+    id: 'sight-shilin', group: 'sight', title: 'Đi Thạch Lâm: xe buýt 99, đường về', icon: '🪨', kind: 'daily',
+    phrases: [
+      { zh: '去石林景区坐九十九路吗？', py: 'Qù Shílín jǐngqū zuò jiǔshíjiǔ lù ma?', vi: 'Đi khu thắng cảnh Thạch Lâm thì ngồi xe số 99 phải không?', en: 'Is it bus 99 to the Stone Forest?' },
+      { zh: '九十九路公交车在哪里坐？', py: 'Jiǔshíjiǔ lù gōngjiāochē zài nǎlǐ zuò?', vi: 'Xe buýt số 99 bắt ở đâu?', en: 'Where do I catch bus 99?' },
+      { zh: '两张石林门票，谢谢。', py: 'Liǎng zhāng Shílín ménpiào, xièxie.', vi: 'Cho tôi hai vé vào Thạch Lâm, cảm ơn.', en: 'Two tickets to the Stone Forest, please.' },
+      { zh: '回石林西站的车在哪里坐？', py: 'Huí Shílín Xī Zhàn de chē zài nǎlǐ zuò?', vi: 'Xe về ga Thạch Lâm Tây bắt ở đâu?', en: 'Where is the bus back to Shilin West station?' },
+      { zh: '回程末班车是几点？', py: 'Huíchéng mòbānchē shì jǐ diǎn?', vi: 'Chuyến xe về cuối cùng là mấy giờ?', en: 'What time is the last bus back?' },
+    ],
+  },
 ];

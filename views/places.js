@@ -15,7 +15,7 @@ function placeRow(p) {
 
 export function render(root, params = []) {
   const kids = [backLink('#/s', 'Tình huống'), h('h1', {}, '🗺️ Địa danh & cần biết'),
-    ...general.map((g) => h('details', { class: 'pl-gen' }, h('summary', {}, g.icon + ' ' + g.title), h('ul', {}, g.lines.map((l) => h('li', {}, l)))))];
+    ...general.map((g) => h('details', { class: 'pl-gen' }, h('summary', {}, g.icon + ' ' + g.title), h('ul', {}, g.lines.map((l) => h('li', {}, l))), g.source ? h('p', { class: 'note small' }, 'Nguồn: ' + g.source) : null))];
   for (const c of cities) {
     kids.push(h('section', { class: 'pl-city', id: 'pl-' + c.id },
       h('h2', {}, c.icon + ' ' + c.zh + ' · ' + c.vi + ' · ' + c.en),

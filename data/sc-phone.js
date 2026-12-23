@@ -120,7 +120,7 @@ export default [
       { zh: '请对着手机说话。', py: 'Qǐng duìzhe shǒujī shuōhuà.', vi: 'Xin nói vào điện thoại.', en: 'Please speak into the phone.',
         r: [ { zh: '好的，你说。', py: 'Hǎo de, nǐ shuō.', vi: 'Được, anh/chị nói đi.', en: 'OK, go ahead.' } ] },
       { zh: '请说慢一点。', py: 'Qǐng shuō màn yìdiǎn.', vi: 'Xin nói chậm một chút.', en: 'Please speak a little more slowly.' },
-      { zh: '我没听懂，请写下来。', py: 'Wǒ méi tīngdǒng, qǐng xiě xiàlái.', vi: 'Tôi không hiểu, xin viết ra.', en: 'I didn\'t understand. Please write it down.' },
+      { zh: '我没听懂，请写下来。', py: 'Wǒ méi tīngdǒng, qǐng xiě xiàlai.', vi: 'Tôi không hiểu, xin viết ra.', en: 'I didn\'t understand. Please write it down.' },
       { zh: '我用翻译软件。', py: 'Wǒ yòng fānyì ruǎnjiàn.', vi: 'Tôi dùng app dịch.', en: 'I\'m using a translation app.' },
       { zh: '谢谢你，我明白了。', py: 'Xièxie nǐ, wǒ míngbai le.', vi: 'Cảm ơn, tôi hiểu rồi.', en: 'Thank you, I understand now.' },
     ],

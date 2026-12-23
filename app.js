@@ -16,6 +16,8 @@ const PLACES_ROUTE = { id: 'l', highlight: 's', load: () => import('./views/plac
 
 const PRICE_ROUTE = { id: 'c', highlight: 's', load: () => import('./views/price.js') };
 
+const SPECIALS_ROUTE = { id: 't', highlight: 's', load: () => import('./views/specials.js') };
+
 const view = document.getElementById('view');
 const tabs = document.getElementById('tabs');
 const tabEls = new Map();
@@ -40,7 +42,7 @@ if (capApp?.addListener) {
 
 export function parse(hash) {
   const parts = String(hash || '').replace(/^#\/?/, '').split('/').filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
-  const tab = parts[0] === 'e' ? EMERGENCY_ROUTE : parts[0] === 'l' ? PLACES_ROUTE : parts[0] === 'c' ? PRICE_ROUTE : TABS.find((t) => t.id === parts[0]) || TABS[0];
+  const tab = parts[0] === 'e' ? EMERGENCY_ROUTE : parts[0] === 'l' ? PLACES_ROUTE : parts[0] === 'c' ? PRICE_ROUTE : parts[0] === 't' ? SPECIALS_ROUTE : TABS.find((t) => t.id === parts[0]) || TABS[0];
   return { tab, params: parts.slice(1) };
 }
 
@@ -82,6 +84,16 @@ async function readyVersion(scope) {
   return '';
 }
 
+// "Đã tải 40 trên 64 tệp" for the release being downloaded, or ''.
+async function downloadProgress() {
+  try {
+    const { version, files } = await (await fetch('precache.json')).json();
+    if (!(await caches.has(PREFIX + version))) return '';
+    const n = (await (await caches.open(PREFIX + version)).keys()).length;
+    return `Đã tải ${Math.min(n, files.length)} trên ${files.length} tệp`;
+  } catch { return ''; }
+}
+
 function startServiceWorker() {
   const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
@@ -115,13 +127,21 @@ function startServiceWorker() {
     if (reg.installing) watch(reg.installing);
     window.addEventListener('hashchange', () => tryUpdate(reg));
     tryUpdate(reg);
-    await navigator.serviceWorker.ready;
-    await refreshReady();
-    // The first install may still be filling its cache when "ready" resolves; look again for a while.
-    for (let i = 0; i < 40 && !(await readyVersion(reg.scope)); i++) await new Promise((r) => setTimeout(r, 3000));
-    await refreshReady();
-  }).catch(() => {});
+    // Never wait for navigator.serviceWorker.ready here: it stays pending forever when the install fails.
+    // Give up after 40 looks (2 minutes) without a new file, or as soon as the install has failed.
+    let last = '';
+    for (let still = 0; still < 40;) {
+      if (await readyVersion(reg.scope)) { await refreshReady(); return; }
+      const progress = await downloadProgress();
+      if (!reg.installing && !reg.waiting && !reg.active) { setOffline(false, '', { failed: true, progress }); return; }
+      if (progress !== last) { last = progress; still = 0; } else still++;
+      setOffline(false, '', { progress });
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+    setOffline(false, '', { failed: true, progress: last });
+  }).catch(() => setOffline(false, '', { failed: true }));
 }
 
 if (window.Capacitor) setOffline(true, ''); // data ships inside the APK
 else if ('serviceWorker' in navigator && location.protocol !== 'file:') startServiceWorker();
+else setOffline(false, '', { failed: true });

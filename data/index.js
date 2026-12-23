@@ -18,6 +18,7 @@ import more3 from './sc-more-3.js';
 import EMERGENCY from './emergency.js';
 import PLACES_DATA from './places.js';
 import PLACES_GENERAL from './places-general.js';
+import SPECIALS, { REGIONS } from './specials.js';
 import STAGES from './stages.js';
 import POINT from './point.js';
 import SIGNS from './signs.js';
@@ -43,4 +44,4 @@ export function mergeVocab(base, extras) {
 }
 const VOCAB = mergeVocab([...vocab1, ...vocab2], [...vocab3, ...vocab4, ...vocab5, ...vocab6]);
 const PLACES = { helper: PLACES_DATA.helper, cities: PLACES_DATA.cities, general: PLACES_GENERAL };
-export { PLACES, GROUPS, SCENARIOS, STAGES, POINT, SIGNS, VOCAB, EMERGENCY };
+export { SPECIALS, REGIONS, PLACES, GROUPS, SCENARIOS, STAGES, POINT, SIGNS, VOCAB, EMERGENCY };

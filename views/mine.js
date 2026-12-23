@@ -1,7 +1,9 @@
 import { h, clear } from '../lib/dom.js';
 import * as store from '../lib/store.js';
+import { PLACES } from '../data/index.js';
+import { MEET, getMeet, setMeet } from '../lib/meet.js';
 import { openBigCard } from './bigcard.js';
-import { speakBtn, offline, toast } from './common.js';
+import { speakBtn, offlineBox, offline, toast } from './common.js';
 
 function favRow(f, repaint) {
   return h('div', { class: 'phrase' },
@@ -18,20 +20,46 @@ function cardForm(card, done) {
   const note = h('textarea', { class: 'field', rows: '2', placeholder: 'Ghi chú (không bắt buộc)', 'aria-label': 'Ghi chú' });
   note.value = card?.note || '';
   const err = h('p', { class: 'note err' });
+  const lost = zh.value.startsWith(LOST_HEAD);
   return h('form', { class: 'box card-form', onsubmit: (e) => {
     e.preventDefault();
     if (!title.value.trim() && !zh.value.trim()) { err.textContent = 'Hãy nhập tên thẻ hoặc chữ Trung.'; return; }
     store.saveCard({ id: card?.id, title: title.value, zh: zh.value, note: note.value });
     done();
-  } }, title, zh, note, err,
+  } }, title, zh, lost ? meetBox(zh) : null, zh.value.startsWith(HEALTH_HEAD) ? helpList(HEALTH_HELP) : null, note, err,
   h('div', { class: 'btn-row' }, h('button', { type: 'submit', class: 'btn primary' }, 'Lưu thẻ'), h('button', { type: 'button', class: 'btn', onclick: () => done() }, 'Hủy')));
 }
 
 // Preset for the "we got separated" card: the user adds the other person's number after the colon.
-const LOST = { title: 'Lạc nhau: xin gọi giúp số này', zh: '我和同伴走散了，请帮我打这个电话：+84 ', note: 'Điền số của người đi cùng vào cuối dòng chữ Trung. Điểm hẹn nếu lạc: …' };
+const LOST_HEAD = '我和同伴走散了';
+const LOST = { title: 'Lạc nhau: xin gọi giúp số này', zh: LOST_HEAD + '，请帮我打这个电话：+84 \n微信号：\n如果联系不上，请带我去最近的派出所。' };
+const LOST_HELP = [
+  'Điền số của người đi cùng ngay sau +84 (bỏ số 0 đầu), và tên WeChat của họ sau 微信号：. Không có WeChat thì xóa dòng đó.',
+  'eSIM chỉ có dữ liệu thì không nhận được cuộc gọi, và người Trung Quốc có thể không gọi được số Việt Nam. Vì vậy nên ghi thêm WeChat.',
+  'Dòng cuối trên thẻ nhờ đưa bạn đến đồn công an gần nhất (派出所) nếu không liên lạc được.',
+];
+const HEALTH_HEAD = '过敏：';
+const HEALTH = { title: 'Thẻ sức khỏe', zh: HEALTH_HEAD + '\n正在服用的药：\n血型：\n紧急联系人：' };
+const HEALTH_HELP = [
+  'Bốn dòng theo thứ tự: dị ứng, thuốc đang dùng, nhóm máu, người cần báo tin. Điền sau dấu hai chấm, dòng nào không cần thì xóa.',
+  'Không dị ứng: 无. Penicillin: 青霉素. Hải sản: 海鲜. Đậu phộng: 花生. Tên thuốc ghi theo hoạt chất trên hộp thuốc.',
+];
+const helpList = (lines) => h('ul', { class: 'note small' }, lines.map((l) => h('li', {}, l)));
 
+// Meeting point of the "we got separated" card: one Chinese sentence kept inside the card text.
+function meetBox(zh) {
+  const meet = h('input', { type: 'text', class: 'field', lang: 'zh-CN', placeholder: MEET[0] + '……' + MEET[1], value: getMeet(zh.value), 'aria-label': 'Điểm hẹn (tiếng Trung)' });
+  const apply = () => { zh.value = setMeet(zh.value, meet.value); };
+  const pick = h('select', { class: 'field', 'aria-label': 'Chọn nhanh địa điểm', onchange: () => { if (pick.value) { meet.value = pick.value; apply(); } } },
+    h('option', { value: '' }, 'Chọn nhanh địa điểm…'),
+    PLACES.cities.map((c) => h('optgroup', { label: c.vi }, c.places.filter((p) => p.kind !== 'food' && !/^河内/.test(p.zh)).map((p) => h('option', { value: p.zh }, p.vi + ' · ' + p.zh)))));
+  meet.addEventListener('input', apply);
+  return h('div', {}, h('p', { class: 'note' }, 'Điểm hẹn (tiếng Trung)'), meet, pick, helpList(LOST_HELP));
+}
+
+// The big card is read by Chinese people: only the Chinese text. Title and note stay in the list and the form.
 function showCard(c) {
-  openBigCard({ zh: c.zh || c.title, vi: c.zh ? c.title : '', note: c.note });
+  openBigCard(c.zh ? { zh: c.zh } : { zh: c.title, note: c.note });
 }
 
 export function render(root, params = []) {
@@ -67,6 +95,14 @@ export function render(root, params = []) {
 
   // Move private cards to the other phone: copy the text here, send it by any chat app, paste and import there.
   const xfer = h('textarea', { class: 'field', rows: '3', placeholder: 'Dán đoạn chữ lấy từ máy kia vào đây rồi bấm Nhập', 'aria-label': 'Đoạn chữ chứa các thẻ' });
+  const ask = h('div', {});
+  const doImport = (copy) => {
+    clear(ask);
+    try {
+      const { added, replaced } = store.importCards(xfer.value, copy);
+      xfer.value = ''; paintCards(); toast('Đã nhập ' + (added + replaced) + ' thẻ, ghi đè ' + replaced + ' thẻ');
+    } catch { toast('Đoạn chữ không đúng. Hãy dán nguyên đoạn đã xuất.'); }
+  };
   const xferBox = h('div', { class: 'box' },
     h('p', { class: 'note small' }, 'Để hai máy có cùng thẻ: bấm Xuất, gửi đoạn chữ sang máy kia (Zalo, AirDrop…), ở máy kia dán vào và bấm Nhập. Cũng dùng để sao lưu.'),
     xfer,
@@ -76,21 +112,20 @@ export function render(root, params = []) {
         (navigator.clipboard?.writeText(xfer.value) || Promise.reject()).then(() => toast('Đã sao chép'), () => toast('Hãy tự sao chép đoạn chữ trong ô'));
       } }, 'Xuất'),
       h('button', { type: 'button', class: 'btn', onclick: () => {
-        try { const n = store.importCards(xfer.value); xfer.value = ''; paintCards(); toast('Đã nhập ' + n + ' thẻ'); } catch { toast('Đoạn chữ không đúng. Hãy dán nguyên đoạn đã xuất.'); }
-      } }, 'Nhập')));
+        let dup;
+        try { dup = store.importClashes(xfer.value); } catch { toast('Đoạn chữ không đúng. Hãy dán nguyên đoạn đã xuất.'); return; }
+        clear(ask);
+        if (!dup.length) { doImport(false); return; }
+        ask.append(h('p', { class: 'note' }, 'Ghi đè thẻ cùng tên? Đã có trên máy này: ' + dup.join(', ')),
+          h('div', { class: 'btn-row' },
+            h('button', { type: 'button', class: 'btn danger', onclick: () => doImport(false) }, 'Ghi đè'),
+            h('button', { type: 'button', class: 'btn', onclick: () => doImport(true) }, 'Nhập thành bản sao'),
+            h('button', { type: 'button', class: 'btn', onclick: () => clear(ask) }, 'Hủy')));
+      } }, 'Nhập')), ask);
 
   const ver = h('span', {}, '…');
-  const offNote = h('p', { class: 'note offline' });
-  const paintOffline = () => {
-    if (!offNote.isConnected && offNote.dataset.mounted) { offline.listeners.delete(paintOffline); return; }
-    offNote.dataset.mounted = '1';
-    offNote.classList.toggle('ok', offline.ready);
-    offNote.textContent = offline.ready ? (window.Capacitor ? 'Đã cài sẵn trong app, dùng không cần mạng' : 'Đã sẵn sàng dùng không cần mạng') : 'Đang tải dữ liệu để dùng không cần mạng…';
-    ver.textContent = offline.version || ver.textContent;
-  };
-  offline.listeners.add(paintOffline);
+  const offNote = offlineBox(false, () => { ver.textContent = offline.version || ver.textContent; });
   if (!offline.version) fetch('precache.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (!offline.version) ver.textContent = j?.version ? String(j.version) : 'không rõ'; }).catch(() => { if (!offline.version) ver.textContent = 'không rõ'; });
-  paintOffline();
 
   paintFav(); paintCards();
   root.append(h('h1', {}, 'Của tôi'),
@@ -99,6 +134,7 @@ export function render(root, params = []) {
     h('h2', {}, 'Thẻ riêng'), h('p', { class: 'note small' }, 'Chỉ lưu trên máy này, không gửi đi đâu.'), cardBox, formBox,
     h('button', { type: 'button', class: 'btn primary wide', onclick: () => openForm(null) }, '+ Thêm thẻ (vd: khách sạn từng đêm)'),
     h('button', { type: 'button', class: 'btn wide', onclick: () => openForm(LOST) }, '+ Thẻ "lạc nhau"'),
+    h('button', { type: 'button', class: 'btn wide', onclick: () => openForm(HEALTH) }, '+ Thẻ sức khỏe'),
     xferBox,
     h('h2', {}, 'Giới thiệu'),
     h('div', { class: 'box about' },

@@ -1,4 +1,4 @@
-import { h } from '../lib/dom.js';
+import { h, clear } from '../lib/dom.js';
 import { canSay, say, onVoices } from '../lib/audio.js';
 import * as store from '../lib/store.js';
 
@@ -27,10 +27,33 @@ export function speakBtn(zh, cls = '') {
 }
 
 // Offline-ready state, written by app.js (service worker) and shown in "Của tôi".
-export const offline = { ready: false, version: '', listeners: new Set() };
-export function setOffline(ready, version = '') {
-  offline.ready = ready; offline.version = version;
+export const offline = { ready: false, version: '', failed: false, progress: '', listeners: new Set() };
+export function setOffline(ready, version = '', { failed = false, progress = '' } = {}) {
+  Object.assign(offline, { ready, version, failed: failed && !ready, progress });
   for (const f of [...offline.listeners]) f();
+}
+
+// Offline status line, repainted while it is on the page. onlyFailed: stays empty unless the download failed.
+export function offlineBox(onlyFailed, onPaint = () => {}) {
+  const box = h('div', { role: 'status' });
+  let mounted = false;
+  const paint = () => {
+    if (mounted && !box.isConnected) { offline.listeners.delete(paint); return; }
+    mounted = mounted || box.isConnected;
+    clear(box);
+    if (offline.failed) {
+      box.append(h('p', { class: 'note err' }, 'Chưa tải đủ dữ liệu để dùng khi không có mạng. Hãy mở app lúc có Wi-Fi ổn định và bấm Tải lại.' + (offline.progress ? ' ' + offline.progress + '.' : '')),
+        h('button', { type: 'button', class: 'btn', onclick: () => location.reload() }, 'Tải lại'));
+    } else if (!onlyFailed) {
+      box.append(h('p', { class: 'note offline' + (offline.ready ? ' ok' : '') }, offline.ready
+        ? (window.Capacitor ? 'Đã cài sẵn trong app, dùng không cần mạng' : 'Đã sẵn sàng dùng không cần mạng')
+        : 'Đang tải dữ liệu để dùng không cần mạng… ' + offline.progress));
+    }
+    onPaint();
+  };
+  offline.listeners.add(paint);
+  paint();
+  return box;
 }
 
 export function starBtn(item) {
@@ -43,8 +66,8 @@ export function starBtn(item) {
 
 export const phraseKey = (zh) => 'p:' + zh;
 
-export function backLink(href, text = 'Quay lại') {
-  return h('a', { class: 'back', href }, '← ' + text);
+export function backLink(href, text) {
+  return h('a', { class: 'back', href }, 'Về ' + text);
 }
 
 export function emptyNote(text) { return h('p', { class: 'note' }, text); }

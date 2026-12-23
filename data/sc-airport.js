@@ -113,6 +113,7 @@ export default [
       { zh: '我怎么填？', py: 'Wǒ zěnme tián?', vi: 'Tôi điền thế nào?', en: 'How do I fill it out?' },
       { zh: '我可以用英文填吗？', py: 'Wǒ kěyǐ yòng Yīngwén tián ma?', vi: 'Tôi điền bằng tiếng Anh được không?', en: 'Can I fill it out in English?' },
       { zh: '我已经在网上填了入境卡。', py: 'Wǒ yǐjīng zài wǎngshàng tián le rùjìngkǎ.', vi: 'Tôi đã khai tờ nhập cảnh trên mạng rồi.', en: 'I\'ve already filled in the arrival card online.' },
+      { zh: '我可以扫码填入境卡吗？', py: 'Wǒ kěyǐ sǎomǎ tián rùjìngkǎ ma?', vi: 'Tôi quét mã để khai tờ nhập cảnh được không?', en: 'Can I scan a code to fill in the arrival card?' },
       { zh: '在哪里按指纹？', py: 'Zài nǎlǐ àn zhǐwén?', vi: 'Lấy dấu vân tay ở đâu?', en: 'Where do I scan my fingerprints?' },
     ],
   },

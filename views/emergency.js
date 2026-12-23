@@ -35,12 +35,13 @@ function consulateBox(c) {
 }
 
 export function render(root) {
-  const { numbers, consulate, words, cards } = EMERGENCY;
+  const { numbers, consulate, hotline, words, cards } = EMERGENCY;
   root.append(backLink('#/s', 'Tình huống'), h('h1', {}, '🆘 Khẩn cấp'),
     h('div', {}, numbers.map((n) => h('div', { class: 'num-row' },
       h('a', { class: 'num', href: 'tel:' + n.num }, n.num),
       h('a', { class: 'grow', href: 'tel:' + n.num }, h('strong', {}, n.vi), h('span', { class: 'en', lang: 'en' }, n.en)),
       speakBtn(n.zh)))),
+    h('section', { class: 'box' }, h('h2', {}, hotline.title), tel(hotline.phone, '📞 ' + hotline.phone), h('p', { class: 'note small' }, 'Số Việt Nam, cần gọi quốc tế. Nguồn: ' + hotline.source)),
     consulateBox(consulate),
     h('h2', {}, 'Tình huống cần gấp'),
     ...cards.map((c) => h('section', { class: 'box em-card' },

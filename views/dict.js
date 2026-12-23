@@ -37,13 +37,16 @@ function ensureWorker() {
   };
 }
 
+// Usage hints for words a traveller could pick wrongly.
+const HINTS = { 变态反应: 'Từ chuyên môn y khoa, ít người hiểu. Nói dị ứng thì dùng 过敏 (guòmǐn).' };
+
 function entryCard(e) {
   const defs = Array.isArray(e.d) ? e.d.join('; ') : String(e.d ?? '');
   const trad = e.t && e.t !== e.s ? ` [${e.t}]` : '';
   return h('div', { class: 'phrase dict-row' },
     h('button', { type: 'button', class: 'phrase-main', onclick: () => openBigCard({ zh: e.s, py: e.p, vi: defs }) },
       h('span', { class: 'zh', lang: 'zh-CN' }, e.s, trad ? h('span', { class: 'trad' }, trad) : null),
-      h('span', { class: 'py' }, e.p), h('span', { class: 'vi' }, defs)),
+      h('span', { class: 'py' }, e.p), h('span', { class: 'vi' }, defs), HINTS[e.s] ? h('span', { class: 'note' }, HINTS[e.s]) : null),
     h('div', { class: 'phrase-tools' }, starBtn({ k: 'd:' + e.s, zh: e.s, py: e.p, vi: defs })));
 }
 
