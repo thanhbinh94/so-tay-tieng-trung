@@ -1,10 +1,10 @@
 {
- "version": "f3491bc3b839",
- "bytes": 34587676,
+ "version": "07f823a6a626",
+ "bytes": 35593845,
  "files": [
   {
    "path": "app.css",
-   "hash": "d25823c7512c279b"
+   "hash": "6eb3a49ef5631b77"
   },
   {
    "path": "app.js",
@@ -12,27 +12,27 @@
   },
   {
    "path": "audio/index.json",
-   "hash": "a8095314ac878d7b"
+   "hash": "53eca0084ad2dc04"
   },
   {
    "path": "audio/pack-0.bin",
-   "hash": "b2aa64e0d011b3e1"
+   "hash": "43016b2ab8993013"
   },
   {
    "path": "audio/pack-1.bin",
-   "hash": "f618d74e2923f625"
+   "hash": "ef21a81d4af5fc2a"
   },
   {
    "path": "audio/pack-2.bin",
-   "hash": "9ecc8017509010ad"
+   "hash": "8094b93f593a335d"
   },
   {
    "path": "audio/pack-3.bin",
-   "hash": "9e6e2e0f2344d406"
+   "hash": "92bbb639ae0dff59"
   },
   {
    "path": "audio/pack-4.bin",
-   "hash": "fd56d8ae64addc5b"
+   "hash": "ce66b85a6eeeabd1"
   },
   {
    "path": "data/emergency.js",
@@ -124,11 +124,11 @@
   },
   {
    "path": "data/specials-img.js",
-   "hash": "efe6183968787456"
+   "hash": "6c451b1937608532"
   },
   {
    "path": "data/specials.js",
-   "hash": "42174fcde282b371"
+   "hash": "9a6e2084a4bdeaf8"
   },
   {
    "path": "data/stages.js",
@@ -215,6 +215,10 @@
    "hash": "70af436a11cbd3ee"
   },
   {
+   "path": "img/0212972dfdb1.webp",
+   "hash": "4caff32c881abcf0"
+  },
+  {
    "path": "img/025b6f6816da.webp",
    "hash": "969019c76127da04"
   },
@@ -225,6 +229,14 @@
   {
    "path": "img/068ef6860d4a.webp",
    "hash": "8d4ce3cbf3fb428e"
+  },
+  {
+   "path": "img/09cf764a1605.webp",
+   "hash": "d4c1cf3805fea07a"
+  },
+  {
+   "path": "img/0a61ec9e7334.webp",
+   "hash": "2170c7f4a4b02d9e"
   },
   {
    "path": "img/0d0a8afebf53.webp",
@@ -253,6 +265,10 @@
   {
    "path": "img/119189de9d4d.webp",
    "hash": "4c13f587955e811e"
+  },
+  {
+   "path": "img/123a97893d19.webp",
+   "hash": "5cdd57daf9539aae"
   },
   {
    "path": "img/127a2ce61675.webp",
@@ -295,6 +311,10 @@
    "hash": "91ca9be53504434b"
   },
   {
+   "path": "img/1b7ae294e2ee.webp",
+   "hash": "a476b1e0838564db"
+  },
+  {
    "path": "img/1cdd7df56029.webp",
    "hash": "22c7bc9feb5da6ad"
   },
@@ -335,6 +355,14 @@
    "hash": "99dfbcaa45b7ee11"
   },
   {
+   "path": "img/298c1c223602.webp",
+   "hash": "44fdba1c3bfa9f5c"
+  },
+  {
+   "path": "img/2cd5dbe41676.webp",
+   "hash": "d2c8ce8c6a78a4a6"
+  },
+  {
    "path": "img/2f8bffea46af.webp",
    "hash": "a8b64c00a1b5aa76"
   },
@@ -363,8 +391,16 @@
    "hash": "de1e489ce80dab7c"
   },
   {
+   "path": "img/32ea302fab8b.webp",
+   "hash": "d4f2b2ac146a11f0"
+  },
+  {
    "path": "img/32edb6174f5a.webp",
    "hash": "84623ed701eaf25a"
+  },
+  {
+   "path": "img/334e753277e4.webp",
+   "hash": "6241b4575ebf4efa"
   },
   {
    "path": "img/33d62156e7a7.webp",
@@ -379,12 +415,32 @@
    "hash": "056c8ac0be103ac7"
   },
   {
+   "path": "img/3525a275b37b.webp",
+   "hash": "f8339f99b9f08b5e"
+  },
+  {
+   "path": "img/36ec636e3a05.webp",
+   "hash": "109e19a2e9ccfe3f"
+  },
+  {
    "path": "img/37625b5201c0.webp",
    "hash": "fe1c0ccfdaf14764"
   },
   {
+   "path": "img/37649ca3a9ed.webp",
+   "hash": "04102860863023d0"
+  },
+  {
    "path": "img/388950c53ae4.webp",
    "hash": "57a1bb1cb585e502"
+  },
+  {
+   "path": "img/3cb3bd5e70c7.webp",
+   "hash": "48d33565d38d28a4"
+  },
+  {
+   "path": "img/3cc698a2797b.webp",
+   "hash": "76ccc8e851773083"
   },
   {
    "path": "img/3cfb50f00374.webp",
@@ -399,12 +455,20 @@
    "hash": "070d94eeb6f28ac7"
   },
   {
+   "path": "img/431fc4d98fb9.webp",
+   "hash": "a25ceebe192fb4a9"
+  },
+  {
    "path": "img/455ca3b73c1a.webp",
    "hash": "dfab623f0415dc2c"
   },
   {
    "path": "img/45f944937956.webp",
    "hash": "d1ec18b383626e1f"
+  },
+  {
+   "path": "img/463d2ceccbf8.webp",
+   "hash": "e6063c851e3635c1"
   },
   {
    "path": "img/46c78910a0ba.webp",
@@ -433,6 +497,10 @@
   {
    "path": "img/4e1e5bc92898.webp",
    "hash": "4d27b3d0ae4d8736"
+  },
+  {
+   "path": "img/5160ad87a6e2.webp",
+   "hash": "e4b0f19b85174485"
   },
   {
    "path": "img/5329c458e11f.webp",
@@ -483,6 +551,10 @@
    "hash": "03531b58c3ac8dc4"
   },
   {
+   "path": "img/5d25b75fb652.webp",
+   "hash": "0a1bc6764430ee47"
+  },
+  {
    "path": "img/60049ab59df6.webp",
    "hash": "5dd4cf4490849d4f"
   },
@@ -493,6 +565,14 @@
   {
    "path": "img/60563db148e9.webp",
    "hash": "5a30fa75b0cd8754"
+  },
+  {
+   "path": "img/61e423fae31d.webp",
+   "hash": "c6871eab14a190b7"
+  },
+  {
+   "path": "img/6207f384abc3.webp",
+   "hash": "b0803276b75fe2e9"
   },
   {
    "path": "img/62f560309dff.webp",
@@ -527,6 +607,10 @@
    "hash": "aa5dc6f4a1ea0c44"
   },
   {
+   "path": "img/6602ae0402ad.webp",
+   "hash": "46e5426710624d48"
+  },
+  {
    "path": "img/66289ce4083d.webp",
    "hash": "c7063e083abaa405"
   },
@@ -547,6 +631,10 @@
    "hash": "eb03d36c358b49d3"
   },
   {
+   "path": "img/6a550af52c3f.webp",
+   "hash": "b23b2edcaef909c2"
+  },
+  {
    "path": "img/6a69c8ccafc1.webp",
    "hash": "303c28e419bc5537"
   },
@@ -557,6 +645,10 @@
   {
    "path": "img/6b94b1f3d42e.webp",
    "hash": "4ff1106e3e962191"
+  },
+  {
+   "path": "img/6bdcf91e20c9.webp",
+   "hash": "e8a57dd10c3cd024"
   },
   {
    "path": "img/6ccce533e1f9.webp",
@@ -591,6 +683,10 @@
    "hash": "83f2a5366606e170"
   },
   {
+   "path": "img/79e368d3ca8c.webp",
+   "hash": "fc77c5753cf7d6f2"
+  },
+  {
    "path": "img/7a3e7c602355.webp",
    "hash": "6f46a21306f154d2"
   },
@@ -599,12 +695,20 @@
    "hash": "8be594fdf995545d"
   },
   {
+   "path": "img/7b96b636473d.webp",
+   "hash": "3e9737a94681ceb4"
+  },
+  {
    "path": "img/7d3cda8400e7.webp",
    "hash": "9c804cc2126cfdc8"
   },
   {
    "path": "img/7e1bb21c19b8.webp",
    "hash": "2ac57a5580c7ade3"
+  },
+  {
+   "path": "img/7eb62b99ebce.webp",
+   "hash": "c182d795897937d8"
   },
   {
    "path": "img/8118f0538c42.webp",
@@ -623,6 +727,10 @@
    "hash": "b7528741bed0a438"
   },
   {
+   "path": "img/839a1d726000.webp",
+   "hash": "4d62b991bb30c506"
+  },
+  {
    "path": "img/84a77efeefae.webp",
    "hash": "86c1b4fd51276716"
   },
@@ -637,6 +745,10 @@
   {
    "path": "img/8657fbdd4e89.webp",
    "hash": "33d0d9e29adedd60"
+  },
+  {
+   "path": "img/87be6e2da2b1.webp",
+   "hash": "89d3a75a137c7c6e"
   },
   {
    "path": "img/89b84e3d079e.webp",
@@ -665,6 +777,10 @@
   {
    "path": "img/8e71e7555663.webp",
    "hash": "3eb19d995fbe7182"
+  },
+  {
+   "path": "img/8e974b68b8e6.webp",
+   "hash": "c1ad8431b5a0b377"
   },
   {
    "path": "img/8edee3db1c29.webp",
@@ -747,6 +863,10 @@
    "hash": "34f3b28c04280891"
   },
   {
+   "path": "img/9ff601fcd73c.webp",
+   "hash": "35b663e511e710bc"
+  },
+  {
    "path": "img/a0c915816c99.webp",
    "hash": "a5b2db7b8897cff7"
   },
@@ -757,6 +877,14 @@
   {
    "path": "img/a160ca9ba381.webp",
    "hash": "2252458fcbe7b521"
+  },
+  {
+   "path": "img/a29c1bb11193.webp",
+   "hash": "dc51207924d72272"
+  },
+  {
+   "path": "img/a2ec5dc22844.webp",
+   "hash": "f6caeccb8329313a"
   },
   {
    "path": "img/a48167e5bc38.webp",
@@ -785,6 +913,10 @@
   {
    "path": "img/a8238c35d9e8.webp",
    "hash": "d0f415718cf9228f"
+  },
+  {
+   "path": "img/a898264c6c68.webp",
+   "hash": "9d2209ceab696c40"
   },
   {
    "path": "img/ab3ff856dab1.webp",
@@ -887,6 +1019,10 @@
    "hash": "ea47c30272a5b6a9"
   },
   {
+   "path": "img/c1daed207f01.webp",
+   "hash": "9bf83aab82075c0a"
+  },
+  {
    "path": "img/c210df1a6b00.webp",
    "hash": "8235564b26d5e3b6"
   },
@@ -913,6 +1049,10 @@
   {
    "path": "img/c3f511121c56.webp",
    "hash": "d8c5c07dd3551151"
+  },
+  {
+   "path": "img/c5887c289160.webp",
+   "hash": "dbfe4ce02773c8d6"
   },
   {
    "path": "img/c5a789f79046.webp",
@@ -991,6 +1131,10 @@
    "hash": "8ab5fbe67ebb417e"
   },
   {
+   "path": "img/d8b2f79be78e.webp",
+   "hash": "a0368234044f7146"
+  },
+  {
    "path": "img/d94694e59008.webp",
    "hash": "1d7cb7d3e71149d8"
   },
@@ -1047,6 +1191,10 @@
    "hash": "a179c7fa59c59cdd"
   },
   {
+   "path": "img/e6ea0dafa0f8.webp",
+   "hash": "538fa70277aed1d2"
+  },
+  {
    "path": "img/e829b296cd5f.webp",
    "hash": "9bc7dc16c7a3b9f2"
   },
@@ -1061,6 +1209,10 @@
   {
    "path": "img/ec6beeec383a.webp",
    "hash": "29ae79a7cff263ca"
+  },
+  {
+   "path": "img/efacc8080d7f.webp",
+   "hash": "c257b7e6fc729948"
   },
   {
    "path": "img/f077e55f9bea.webp",
@@ -1212,11 +1364,11 @@
   },
   {
    "path": "views/scenarios.js",
-   "hash": "331c053fb93ab659"
+   "hash": "3b61a64d49963fc4"
   },
   {
    "path": "views/specials.js",
-   "hash": "d021a66721ed1d27"
+   "hash": "4b89faa5337082df"
   },
   {
    "path": "views/vocab.js",

@@ -8,10 +8,30 @@ export const REGIONS = [
   { id: 'nam', icon: '🌴', title: 'Nam Vân Nam (Tây Song Bản Nạp, Hồng Hà, Phổ Nhĩ)' },
   { id: 'tay', icon: '🌋', title: 'Tây Vân Nam (Bảo Sơn, Đằng Xung, Đức Hoành)' },
   { id: 'dong', icon: '🥾', title: 'Đông Vân Nam (Khúc Tĩnh, Chiêu Thông, Văn Sơn)' },
-  { id: 'cn', icon: '🇨🇳', title: 'Gặp ở nhiều nơi' },
+  { id: 'cn', icon: '🇨🇳', title: 'Phổ biến khắp nơi, không phải đặc sản vùng' },
 ];
 
-const rows = (list) => list.map(([zh, py, vi, en, region, note, jan]) => ({ zh, py, vi, en, region, note, ...(jan ? { jan: true } : {}) }));
+// Real regional specialties: geographical indication, intangible heritage, or the dish the place is known for.
+const STAR = new Set(`
+过桥米线 汽锅鸡 小锅米线 豆花米线 烧饵块 野生菌火锅 宜良烤鸭 铜锅鱼 破酥包子 都督烧麦 鳝鱼米线
+酸辣鱼 砂锅鱼 巍山饵丝 永平黄焖鸡 凉鸡米线 雕梅扣肉 生皮 海菜芋头汤 木瓜鸡 弥渡卷蹄 吹肝 猪肝鲊 一根面
+腊排骨火锅 鸡豆凉粉 纳西烤鱼 米灌肠 猪膘肉 永胜油茶 糌粑 尼西土锅鸡 藏式火锅
+建水豆腐 菠萝饭 香茅草烤鱼 包烧 舂鸡脚 竹筒饭 石屏豆腐 草芽 喃咪 大救驾 大薄片 撒撇 腾冲饵丝 土锅子
+蒸饵丝 辣子鸡 昭通小肉串 倘塘黄豆腐 油糕饵块
+宝珠梨 人参果 杨梅 甜柿 青枣 鸡嗉果 梅子 葡萄 柑橘 木瓜 核桃 红雪梨 麦地湾梨 雪桃 芒果 软籽石榴 沙棘
+石榴 枇杷 酸角 冰糖橙 多依果 柠檬 余甘子 羊奶果 丑苹果
+鲜花饼 云腿月饼 官渡粑粑 摩登粑粑 萨其马 重油蛋糕 藕粉 烤乳扇 喜洲粑粑 雕梅 巍山蜜饯 丽江粑粑 水酥饼 青稞饼 牦牛酸奶
+酸角糕 狮子糕 豆末糖 毫糯索 泡鲁达 荞酥
+乳饼 鸡枞油 云南白药 玫瑰大头菜 斑铜 牛肝菌 见手青 干巴菌 路南卤腐 撒坝火腿 宝洪茶 牟定腐乳
+乳扇 诺邓火腿 下关沱茶 三道茶 扎染 银器 大理石 朱苦拉咖啡 剑川木雕 甲马 瓦猫
+牦牛肉干 螺旋藻 雪茶 东巴纸 珐琅银器 布农铃 三川火腿 酥油茶 松茸
+普洱茶 生茶 熟茶 月光白 云南咖啡 紫陶 锡器 紫米 滇红 翡翠 宣威火腿 牛干巴 三七 天麻 昭通酱
+玫瑰老卤酒 玫瑰花酒 杨林肥酒 玉林泉酒 大龙口酒 雕梅酒 梅子酒 鹤庆乾酒 风花雪月啤酒 大理啤酒 丽江窨酒 苏里玛酒 青稞酒 香格里拉葡萄酒
+紫米酒 云南红葡萄酒 腾越老烧 茅粮酒 澜沧江啤酒 醉明月酒`.trim().split(/\s+/));
+
+const LIQUOR_TIP = 'Mang rượu về: không được xách rượu lên khoang máy bay, phải ký gửi. Loại 24–70 độ tối đa 5 lít mỗi người, trên 70 độ bị cấm. Tàu cao tốc: chai kín có nhãn, loại 24–70 độ tối đa 3 lít; rượu rời, rượu tự nấu không được mang. Vào Việt Nam thường được miễn thuế 1,5 lít rượu mạnh, hoặc 2 lít rượu nhẹ, hoặc 3 lít bia; hãy hỏi lại hải quan. Đừng uống khi mới lên Lệ Giang hoặc Shangri-La, và trong ngày đi núi tuyết.';
+
+const rows = (list) => list.map(([zh, py, vi, en, region, note, jan]) => ({ zh, py, vi, en, region, note, ...(jan ? { jan: true } : {}), ...(STAR.has(zh) ? { star: true } : {}) }));
 
 const SPECIALS = [
   { id: 'mon', icon: '🍜', title: 'Món ăn', items: rows([
@@ -75,6 +95,18 @@ const SPECIALS = [
     ['饺子', 'Jiǎozi', 'Sủi cảo', 'Dumplings', 'cn', 'Luộc hoặc chiên; hỏi nhân trước khi gọi.'],
     ['兰州拉面', 'Lánzhōu lāmiàn', 'Mì kéo Lan Châu', 'Lanzhou hand-pulled noodles', 'cn', 'Mì bò nước trong, quán Hồi không bán thịt heo.'],
     ['麻辣烫', 'Málàtàng', 'Lẩu cay tự chọn', 'Malatang', 'cn', 'Tự lấy đồ, tính tiền theo cân; chọn được không cay.'],
+    ['鳝鱼米线', 'Shànyú mǐxiàn', 'Bún lươn', 'Rice noodles with eel', 'km', 'Bún lươn cay thơm, nổi tiếng nhất ở Ngọc Khê, phía nam Côn Minh.'],
+    ['吹肝', 'Chuīgān', 'Gan heo thổi phơi khô', 'Air-dried blown pork liver', 'dl', 'Gan heo thổi phồng, ướp rồi phơi khô; luộc, thái mỏng, trộn chua cay. Món của người Bạch và người Nạp Tây.'],
+    ['猪肝鲊', 'Zhūgānzhǎ', 'Gan lòng heo ủ chua Hạc Khánh', 'Heqing fermented pork liver', 'dl', 'Đồ muối ủ của Hạc Khánh, là di sản phi vật thể cấp châu; ăn chín, vị chua cay.'],
+    ['一根面', 'Yìgēnmiàn', 'Mì một sợi Nguy Sơn', 'Weishan single-strand noodles', 'dl', 'Cả bát chỉ là một sợi mì kéo dài; di sản phi vật thể cấp châu của Nguy Sơn.'],
+    ['永胜油茶', 'Yǒngshèng yóuchá', 'Trà dầu Vĩnh Thắng', 'Yongsheng oil tea', 'lj', 'Trà rang với gạo và mỡ rồi nấu, vị mặn; món sáng ở huyện Vĩnh Thắng (Lệ Giang).'],
+    ['石屏豆腐', 'Shípíng dòufu', 'Đậu phụ Thạch Bình', 'Shiping tofu', 'nam', 'Đậu phụ làm bằng nước giếng có vị khoáng, hay nướng than chấm muối ớt.'],
+    ['草芽', 'Cǎoyá', 'Mầm cỏ nến Kiến Thủy', 'Jianshui cattail shoots', 'nam', 'Mầm trắng giòn, ngọt; xào hoặc nấu canh, hay có trong bún qua cầu Kiến Thủy.'],
+    ['喃咪', 'Nánmī', 'Nước chấm kiểu Thái', 'Dai dipping sauce', 'nam', 'Sốt chấm chua cay của người Thái ở Tây Song Bản Nạp, ăn với rau sống và đồ nướng.'],
+    ['腾冲饵丝', 'Téngchōng ěrsī', 'Sợi bánh gạo Đằng Xung', 'Tengchong rice-cake strips', 'tay', 'Sợi bánh gạo dai, nấu nước hoặc xào kiểu 大救驾.'],
+    ['土锅子', 'Tǔguōzi', 'Lẩu nồi đất Đằng Xung', 'Tengchong clay hotpot', 'tay', 'Nồi đất có ống than ở giữa, xếp lớp rau, khoai, thịt, chả trứng.'],
+    ['倘塘黄豆腐', 'Tǎngtáng huángdòufu', 'Đậu phụ vàng Thảng Đường', 'Tangtang yellow tofu', 'dong', 'Đậu phụ nhuộm nghệ, buộc thành xâu; ở Tuyên Uy.'],
+    ['油糕饵块', 'Yóugāo ěrkuài', 'Bánh gạo nướng kẹp bánh rán', 'Rice cake with fried potato cake', 'dong', 'Món sáng của Chiêu Thông.'],
   ]) },
   { id: 'qua', icon: '🍓', title: 'Hoa quả', items: rows([
     ['草莓', 'Cǎoméi', 'Dâu tây', 'Strawberry', 'km', 'Đang vụ; rửa kỹ trước khi ăn.', 1],
@@ -90,7 +122,7 @@ const SPECIALS = [
     ['木瓜', 'Mùguā', 'Mộc qua chua', 'Chinese quince', 'dl', 'Quả chua để nấu cá, gà hoặc ngâm. Ở chợ, 木瓜 cũng chỉ đu đủ.'],
     ['海棠果', 'Hǎitángguǒ', 'Hải đường quả (táo dại)', 'Crabapple', 'dl', 'Quả nhỏ, chua chát; thường ngâm bán ở quầy chợ.'],
     ['雪桃', 'Xuětáo', 'Đào tuyết Lệ Giang', 'Lijiang snow peach', 'lj', 'Quả to, chín muộn khoảng tháng 9–10.'],
-    ['芒果', 'Mángguǒ', 'Xoài', 'Mango', 'lj', 'Hoa Bình (thuộc Lệ Giang) là vùng xoài; vụ hè thu.'],
+    ['芒果', 'Mángguǒ', 'Xoài', 'Mango', 'lj', 'Hoa Bình (thuộc Lệ Giang) có xoài chỉ dẫn địa lý; vụ hè thu.'],
     ['苹果', 'Píngguǒ', 'Táo', 'Apple', 'lj', 'Táo núi quả xấu mã nhưng ngọt, để được lâu.', 1],
     ['沙棘', 'Shājí', 'Hắc mai biển', 'Sea buckthorn', 'sl', 'Quả cam nhỏ rất chua, thường uống dạng nước ép.'],
     ['核桃', 'Hétao', 'Quả óc chó', 'Walnut', 'dl', 'Dạng Tị (Đại Lý) là quê óc chó; mùa đông bán loại khô.', 1],
@@ -103,17 +135,17 @@ const SPECIALS = [
     ['火龙果', 'Huǒlóngguǒ', 'Thanh long', 'Dragon fruit', 'nam', 'Ruột đỏ hoặc trắng.', 1],
     ['百香果', 'Bǎixiāngguǒ', 'Chanh leo', 'Passion fruit', 'nam', 'Thường pha nước.', 1],
     ['番木瓜', 'Fānmùguā', 'Đu đủ', 'Papaya', 'nam', 'Có quanh năm.', 1],
-    ['牛油果', 'Niúyóuguǒ', 'Bơ', 'Avocado', 'nam', 'Mạnh Liên (Phổ Nhĩ) là vùng trồng bơ; vụ khoảng tháng 9 đến đầu năm sau.', 1],
-    ['山竹', 'Shānzhú', 'Măng cụt', 'Mangosteen', 'nam', 'Chủ yếu là hàng nhập từ Đông Nam Á.'],
-    ['榴莲', 'Liúlián', 'Sầu riêng', 'Durian', 'nam', 'Hàng nhập, giá cao; nhiều khách sạn cấm mang vào.'],
+    ['牛油果', 'Niúyóuguǒ', 'Bơ', 'Avocado', 'cn', 'Mạnh Liên (Phổ Nhĩ) là vùng trồng bơ; vụ khoảng tháng 9 đến đầu năm sau.', 1],
+    ['山竹', 'Shānzhú', 'Măng cụt', 'Mangosteen', 'cn', 'Chủ yếu là hàng nhập từ Đông Nam Á.'],
+    ['榴莲', 'Liúlián', 'Sầu riêng', 'Durian', 'cn', 'Hàng nhập, giá cao; nhiều khách sạn cấm mang vào.'],
     ['荔枝', 'Lìzhī', 'Vải', 'Lychee', 'nam', 'Vụ hè; tháng 1 không có quả tươi trong vụ.'],
     ['龙眼', 'Lóngyǎn', 'Nhãn', 'Longan', 'nam', 'Vụ hè; loại khô có quanh năm.'],
     ['红毛丹', 'Hóngmáodān', 'Chôm chôm', 'Rambutan', 'nam', 'Vụ hè, chủ yếu ở vùng nóng phía nam.'],
     ['杨桃', 'Yángtáo', 'Khế', 'Star fruit', 'nam', 'Loại ngọt, ăn tươi.', 1],
-    ['莲雾', 'Liánwù', 'Roi (mận miền Nam)', 'Wax apple', 'nam', 'Giòn, nhiều nước.', 1],
+    ['莲雾', 'Liánwù', 'Roi (mận miền Nam)', 'Wax apple', 'cn', 'Giòn, nhiều nước.', 1],
     ['番石榴', 'Fānshíliu', 'Ổi', 'Guava', 'nam', 'Có quanh năm, hay chấm bột ớt.', 1],
-    ['释迦', 'Shìjiā', 'Na', 'Sugar apple', 'nam', 'Đang vụ đông; chọn quả hơi mềm nếu ăn ngay.', 1],
-    ['椰子', 'Yēzi', 'Dừa', 'Coconut', 'nam', 'Có quanh năm.', 1],
+    ['释迦', 'Shìjiā', 'Na', 'Sugar apple', 'cn', 'Đang vụ đông; chọn quả hơi mềm nếu ăn ngay.', 1],
+    ['椰子', 'Yēzi', 'Dừa', 'Coconut', 'cn', 'Có quanh năm.', 1],
     ['甘蔗', 'Gānzhè', 'Mía', 'Sugar cane', 'nam', 'Vụ đông; người bán róc vỏ, chặt khúc.', 1],
     ['酸角', 'Suānjiǎo', 'Me', 'Tamarind', 'nam', 'Me ngọt ăn chơi; vụ khô khoảng tháng 12–4.', 1],
     ['橄榄', 'Gǎnlǎn', 'Trám', 'Chinese olive', 'nam', 'Chát rồi ngọt hậu.', 1],
@@ -138,6 +170,13 @@ const SPECIALS = [
     ['桑葚', 'Sāngshèn', 'Dâu tằm', 'Mulberry', 'cn', 'Vụ xuân; tháng 1 có loại khô.'],
     ['无花果', 'Wúhuāguǒ', 'Sung ngọt', 'Fig', 'cn', 'Vụ hè thu; loại khô có quanh năm.'],
     ['板栗', 'Bǎnlì', 'Hạt dẻ', 'Chestnut', 'cn', 'Mùa đông bán rang nóng ngoài phố.', 1],
+    ['甜柿', 'Tiánshì', 'Hồng giòn Thạch Lâm', 'Shilin sweet persimmon', 'km', 'Ăn giòn, không chát; hồng Thạch Lâm có chỉ dẫn địa lý. Chính vụ mùa thu.'],
+    ['红雪梨', 'Hóngxuělí', 'Lê đỏ Nguy Sơn', 'Weishan red snow pear', 'dl', 'Vỏ đỏ, mọng nước, chua ngọt; thu hoạch cuối thu, để được qua mùa đông.', 1],
+    ['麦地湾梨', 'Màidìwān lí', 'Lê Mạch Địa Loan', 'Maidiwan pear', 'dl', 'Giống lê của huyện Vân Long, chín muộn.'],
+    ['软籽石榴', 'Ruǎnzǐ shíliu', 'Lựu hạt mềm', 'Soft-seed pomegranate', 'lj', 'Hạt mềm, nhai được luôn; trồng ở Vĩnh Thắng. Chính vụ mùa thu.'],
+    ['青枣', 'Qīngzǎo', 'Táo xanh Nguyên Mưu', 'Indian jujube', 'km', 'Giòn, ngọt; Nguyên Mưu ở phía bắc Côn Minh. Mùa đông là chính vụ.', 1],
+    ['鸡嗉果', 'Jīsùguǒ', 'Quả gà diều', 'Himalayan strawberry-tree fruit', 'km', 'Quả rừng đỏ giống dâu, thịt vàng mềm; gặp ở chợ quê vào mùa thu.'],
+    ['多依果', 'Duōyīguǒ', 'Quả đa y', 'Docynia (assam apple)', 'nam', 'Quả rừng chua chát, chấm muối ớt hoặc ngâm.'],
   ]) },
   { id: 'banh', icon: '🍡', title: 'Bánh kẹo', items: rows([
     ['鲜花饼', 'Xiānhuābǐng', 'Bánh hoa hồng', 'Rose flower cake', 'km', 'Vỏ nhiều lớp, nhân cánh hoa hồng. Mua nóng ở tiệm hoặc hộp làm quà.'],
@@ -199,22 +238,23 @@ const SPECIALS = [
     ['龟苓膏', 'Guīlínggāo', 'Cao quy linh', 'Herbal jelly', 'cn', 'Thạch đen hơi đắng, thêm mật ong.'],
     ['果丹皮', 'Guǒdānpí', 'Sơn tra cuộn', 'Hawthorn roll', 'cn', 'Chua ngọt, nhẹ, dễ mang.'],
     ['豌豆黄', 'Wāndòuhuáng', 'Bánh đậu vàng', 'Split-pea cake', 'cn', 'Mềm mịn, ngọt dịu; món gốc Bắc Kinh.'],
+    ['重油蛋糕', 'Zhòngyóu dàngāo', 'Bánh trứng Tung Minh', 'Songming rich egg cake', 'km', 'Bánh trứng thơm mỡ của huyện Tung Minh, kiểu bánh cũ của Côn Minh.'],
+    ['巍山蜜饯', 'Wēishān mìjiàn', 'Mứt trái cây Nguy Sơn', 'Weishan candied fruit', 'dl', 'Mứt quả làm thủ công ở cổ thành Nguy Sơn.'],
+    ['水酥饼', 'Shuǐsūbǐng', 'Bánh nướng ngâm nước Vĩnh Thắng', 'Yongsheng water-soaked pastry', 'lj', 'Bánh được ngâm nước trước khi nướng, vỏ xốp giòn; di sản phi vật thể cấp tỉnh.'],
+    ['藕粉', 'Ǒufěn', 'Bột củ sen Trừng Giang', 'Chengjiang lotus-root starch', 'km', 'Pha nước nóng thành chè trong; gói nhẹ, dễ mang về.'],
+    ['毫糯索', 'Háonuòsuǒ', 'Bánh nếp lá chuối của người Thái', 'Dai banana-leaf rice cake', 'nam', 'Nếp, đường đỏ và lạc gói lá chuối; bánh Tết Té nước của người Thái.'],
   ]) },
   { id: 'dacsan', icon: '🎁', title: 'Đặc sản mua về', items: rows([
     ['乳饼', 'Rǔbǐng', 'Phô mai dê ép', 'Rubing goat cheese', 'km', 'Thạch Lâm nổi tiếng; cắt lát áp chảo. Đồ tươi, nên ăn tại chỗ.'],
     ['鸡枞油', 'Jīzōng yóu', 'Dầu nấm mối', 'Termite-mushroom oil', 'km', 'Lọ nhỏ để trộn mì; là chất lỏng nên để hành lý ký gửi.'],
     ['云南白药', 'Yúnnán Báiyào', 'Vân Nam Bạch Dược', 'Yunnan Baiyao', 'km', 'Có kem đánh răng, cao dán, thuốc bột. Thuốc thì hỏi dược sĩ trước khi dùng.'],
     ['玫瑰花茶', 'Méiguī huāchá', 'Trà nụ hồng', 'Rosebud tea', 'km', 'Nhẹ, dễ làm quà.'],
-    ['杨林肥酒', 'Yánglín féijiǔ', 'Rượu xanh Dương Lâm', 'Yanglin herbal liquor', 'km', 'Rượu thảo mộc màu xanh của Tung Minh.'],
     ['玫瑰大头菜', 'Méiguī dàtóucài', 'Củ đại đầu muối hoa hồng', 'Rose pickled kohlrabi', 'km', 'Dưa muối màu nâu đen, để xào thịt.'],
     ['斑铜', 'Bāntóng', 'Đồ đồng vân', 'Mottled copperware', 'km', 'Nghề thủ công của Côn Minh; hàng thật giá cao.'],
     ['乳扇', 'Rǔshàn', 'Phô mai quạt', 'Milk fan cheese', 'dl', 'Lá phô mai khô để chiên hoặc nướng.'],
     ['诺邓火腿', 'Nuòdèng huǒtuǐ', 'Giăm bông Nặc Đặng', 'Nuodeng ham', 'dl', 'Muối bằng muối giếng làng Nặc Đặng. Thịt không nên mang qua biên giới.'],
     ['下关沱茶', 'Xiàguān tuóchá', 'Trà bánh hình bát Hạ Quan', 'Xiaguan tuocha', 'dl', 'Bánh trà nhỏ hình cái bát, gọn để mang.'],
     ['三道茶', 'Sān dào chá', 'Trà ba tuần người Bạch', 'Bai three-course tea', 'dl', 'Uống ba chén: đắng, ngọt, dư vị. Trải nghiệm tại chỗ, thường kèm biểu diễn.'],
-    ['梅子酒', 'Méizi jiǔ', 'Rượu mơ', 'Plum wine', 'dl', 'Ngọt, dễ uống nhưng có cồn; để hành lý ký gửi.'],
-    ['鹤庆乾酒', 'Hèqìng qiánjiǔ', 'Rượu càn Hạc Khánh', 'Heqing liquor', 'dl', 'Rượu trắng mạnh.'],
-    ['风花雪月啤酒', 'Fēnghuāxuěyuè píjiǔ', 'Bia Phong Hoa Tuyết Nguyệt', 'Fenghuaxueyue beer', 'dl', 'Bia nhẹ của Đại Lý, vỏ đẹp.'],
     ['扎染', 'Zārǎn', 'Vải nhuộm chàm buộc', 'Tie-dye cloth', 'dl', 'Làng Chu Thành (Hỷ Châu) có lớp tự nhuộm.'],
     ['银器', 'Yínqì', 'Đồ bạc', 'Silverware', 'dl', 'Làng Tân Hoa (Hạc Khánh); hỏi tuổi bạc và giá theo gam.'],
     ['大理石', 'Dàlǐshí', 'Đá Đại Lý', 'Dali marble', 'dl', 'Tranh đá vân tự nhiên; nặng.'],
@@ -222,11 +262,9 @@ const SPECIALS = [
     ['螺旋藻', 'Luóxuánzǎo', 'Tảo xoắn', 'Spirulina', 'lj', 'Hồ Trình Hải (Vĩnh Thắng) là nơi sản xuất.'],
     ['玛咖', 'Mǎkā', 'Củ maca', 'Maca', 'lj', 'Hay bị quảng cáo quá công dụng, không cần mua.'],
     ['雪茶', 'Xuěchá', 'Trà tuyết (địa y núi cao)', 'Snow tea', 'lj', 'Sợi trắng, vị đắng; không phải lá trà.'],
-    ['苏里玛酒', 'Sūlǐmǎ jiǔ', 'Rượu ngũ cốc Ma Thoa', 'Sulima wine', 'lj', 'Rượu nhẹ ở hồ Lô Cô.'],
     ['东巴纸', 'Dōngbā zhǐ', 'Giấy Đông Ba', 'Dongba paper', 'lj', 'Giấy thủ công, sổ và đèn có chữ tượng hình Đông Ba.'],
     ['披肩', 'Pījiān', 'Khăn choàng', 'Shawl', 'lj', 'Cổ trấn bán rất nhiều; nên trả giá.'],
     ['酥油茶', 'Sūyóuchá', 'Trà bơ Tạng', 'Butter tea', 'sl', 'Vị mặn béo; uống tại chỗ.'],
-    ['青稞酒', 'Qīngkē jiǔ', 'Rượu lúa mạch cao nguyên', 'Highland barley liquor', 'sl', 'Không uống rượu khi mới lên cao.'],
     ['松茸', 'Sōngróng', 'Nấm tùng nhung', 'Matsutake', 'sl', 'Vụ tươi tháng 7–9; tháng 1 chỉ có loại khô hoặc đông lạnh.'],
     ['藏红花', 'Zànghónghuā', 'Nhụy nghệ tây', 'Saffron', 'sl', 'Rất dễ gặp hàng giả, không nên mua ở quầy rong.'],
     ['普洱茶', 'Pǔ’ěr chá', 'Trà Phổ Nhĩ', 'Pu-erh tea', 'nam', 'Bánh 357 g; giá chênh rất lớn, nên thử trước khi mua.'],
@@ -246,7 +284,7 @@ const SPECIALS = [
     ['饵块', 'Ěrkuài', 'Bánh gạo ép', 'Rice cake block', 'tay', 'Bán theo khối, thái ra xào hoặc nướng.'],
     ['蜂蜜', 'Fēngmì', 'Mật ong', 'Honey', 'tay', 'Chất lỏng, để hành lý ký gửi.'],
     ['宣威火腿', 'Xuānwēi huǒtuǐ', 'Giăm bông Tuyên Uy', 'Xuanwei ham', 'dong', 'Giăm bông nổi tiếng nhất Vân Nam. Thịt không nên mang qua biên giới.'],
-    ['牛干巴', 'Niú gānbā', 'Thịt bò muối khô', 'Cured dried beef', 'dong', 'Món người Hồi, thái lát chiên.'],
+    ['牛干巴', 'Niú gānbā', 'Thịt bò muối khô', 'Cured dried beef', 'km', 'Món người Hồi, thái lát chiên; loại Tầm Điện (Côn Minh) có chỉ dẫn địa lý.'],
     ['三七', 'Sānqī', 'Tam thất', 'Panax notoginseng', 'dong', 'Văn Sơn là vùng trồng chính. Là dược liệu, hỏi bác sĩ trước khi dùng.'],
     ['天麻', 'Tiānmá', 'Thiên ma', 'Gastrodia', 'dong', 'Chiêu Thông nổi tiếng; dược liệu, hay hầm gà.'],
     ['昭通酱', 'Zhāotōng jiàng', 'Tương Chiêu Thông', 'Zhaotong chilli bean paste', 'dong', 'Tương ớt đậu, đậm và cay.'],
@@ -258,6 +296,51 @@ const SPECIALS = [
     ['黑松露', 'Hēi sōnglù', 'Nấm cục đen', 'Black truffle', 'km', 'Vụ đông; có loại sốt và lát khô.'],
     ['松子', 'Sōngzǐ', 'Hạt thông', 'Pine nuts', 'cn', 'Rang sẵn, bóc vỏ ăn.'],
     ['葵花子', 'Kuíhuāzǐ', 'Hạt hướng dương', 'Sunflower seeds', 'cn', 'Bán theo cân, nhiều vị.'],
+    ['路南卤腐', 'Lùnán lǔfǔ', 'Chao Lộ Nam', 'Lunan fermented tofu', 'km', 'Chao cay thơm của Thạch Lâm, có chỉ dẫn địa lý. Đóng lọ nên phải ký gửi.'],
+    ['撒坝火腿', 'Sǎbà huǒtuǐ', 'Giăm bông Tát Bá', 'Saba ham', 'km', 'Giăm bông của Lộc Khuyến, có chỉ dẫn địa lý.'],
+    ['宝洪茶', 'Bǎohóng chá', 'Trà Bảo Hồng', 'Baohong green tea', 'km', 'Trà xanh lá nhỏ, thơm mạnh, ở Nghi Lương.'],
+    ['牟定腐乳', 'Móudìng fǔrǔ', 'Chao Mâu Định', 'Mouding fermented tofu', 'km', 'Chao của Sở Hùng, trên đường Côn Minh đi Đại Lý; có chỉ dẫn địa lý.'],
+    ['朱苦拉咖啡', 'Zhūkǔlā kāfēi', 'Cà phê Chu Khổ Lạp', 'Zhukula coffee', 'dl', 'Làng cà phê lâu đời ở Tân Xuyên, có chỉ dẫn địa lý.'],
+    ['剑川木雕', 'Jiànchuān mùdiāo', 'Gỗ chạm Kiếm Xuyên', 'Jianchuan wood carving', 'dl', 'Nghề chạm gỗ của người Bạch, di sản phi vật thể cấp quốc gia.'],
+    ['甲马', 'Jiǎmǎ', 'Tranh khắc gỗ Giáp Mã', 'Jiama woodblock prints', 'dl', 'Tranh in khắc gỗ dân gian của người Bạch; nhẹ, dễ mang về.'],
+    ['瓦猫', 'Wǎmāo', 'Mèo ngói', 'Roof-tile cat', 'dl', 'Tượng mèo gốm đặt trên nóc nhà để giữ nhà; có loại nhỏ làm quà.'],
+    ['珐琅银器', 'Fàláng yínqì', 'Bạc tráng men Vĩnh Thắng', 'Yongsheng enamelled silver', 'lj', 'Nghề tráng men trên bạc, di sản phi vật thể cấp quốc gia.'],
+    ['布农铃', 'Bùnónglíng', 'Chuông gió Bố Nông', 'Bunong bell', 'lj', 'Chuông đồng treo thẻ gỗ vẽ tay, gợi chuông của các đoàn ngựa thồ.'],
+    ['三川火腿', 'Sānchuān huǒtuǐ', 'Giăm bông Tam Xuyên', 'Sanchuan ham', 'lj', 'Giăm bông của Vĩnh Thắng, di sản phi vật thể cấp tỉnh.'],
+  ]) },
+  { id: 'ruou', icon: '🍶', title: 'Rượu, bia', tip: LIQUOR_TIP, items: rows([
+    ['玫瑰老卤酒', 'Méiguī lǎolǔjiǔ', 'Rượu hoa hồng Côn Minh', 'Kunming rose liquor', 'km', 'Rượu cao lương ngâm và chưng nhiều lần với cánh hồng ăn được. Đặc sản lâu đời của Côn Minh, còn gọi là 玫瑰升酒. Thường 42–52 độ, có loại 18 độ.'],
+    ['玫瑰花酒', 'Méiguīhuā jiǔ', 'Rượu hoa hồng nhẹ', 'Light rose wine', 'dl', 'Loại ngọt, khoảng 7–18 độ, chai nhỏ đẹp, bán nhiều ở cổ trấn Đại Lý và Lệ Giang. Dễ uống, hợp làm quà.'],
+    ['杨梅酒', 'Yángméi jiǔ', 'Rượu dâu rừng', 'Bayberry wine', 'km', 'Dương mai ngâm rượu, chua ngọt; Phú Dân gần Côn Minh nổi tiếng về dương mai.'],
+    ['玉林泉酒', 'Yùlínquán jiǔ', 'Rượu Ngọc Lâm Tuyền', 'Yulinquan baijiu', 'km', 'Rượu trắng hương nhẹ của Nga Sơn (Ngọc Khê), khoảng 51 độ.'],
+    ['大龙口酒', 'Dàlóngkǒu jiǔ', 'Rượu Đại Long Khẩu', 'Dalongkou baijiu', 'km', 'Rượu trắng hương nhẹ của Dịch Môn (Ngọc Khê), khoảng 52 độ.'],
+    ['雕梅酒', 'Diāoméi jiǔ', 'Rượu mơ chạm', 'Carved-plum wine', 'dl', 'Rượu ngâm mơ chạm hoa của người Bạch, vị ngọt chua; Nhĩ Nguyên là vùng mơ.'],
+    ['木瓜酒', 'Mùguā jiǔ', 'Rượu mộc qua', 'Papaya-quince wine', 'dl', 'Ngâm mộc qua chua, không phải đu đủ.'],
+    ['大理啤酒', 'Dàlǐ píjiǔ', 'Bia Đại Lý', 'Dali beer', 'dl', 'Bia địa phương nhẹ, dễ gọi ở quán ăn.'],
+    ['丽江窨酒', 'Lìjiāng yìnjiǔ', 'Rượu ủ Lệ Giang', 'Lijiang yin rice wine', 'lj', 'Hoàng tửu ngọt màu hổ phách, khoảng 20 độ; cách ủ là di sản phi vật thể cấp tỉnh.'],
+    ['香格里拉葡萄酒', 'Xiānggélǐlā pútáojiǔ', 'Vang Shangri-La', 'Shangri-La wine', 'sl', 'Vang từ nho trồng ở thung lũng cao; giá chênh nhiều, xem kỹ nhãn.'],
+    ['紫米酒', 'Zǐmǐ jiǔ', 'Rượu nếp tím', 'Purple rice wine', 'nam', 'Ủ từ nếp tím, màu đỏ tím, vị ngọt; Mặc Giang nổi tiếng về nếp tím.'],
+    ['竹筒酒', 'Zhútǒng jiǔ', 'Rượu ống tre', 'Bamboo-tube liquor', 'nam', 'Rượu đựng trong ống tre, có mùi tre. Khó biết có kín không; xem nhãn trước khi mua mang về.'],
+    ['云南红葡萄酒', 'Yúnnán hóng pútáojiǔ', 'Vang Vân Nam Hồng', 'Yunnan Red wine', 'nam', 'Vang từ vùng nho Di Lặc, có loại dùng giống nho Mân Côi Mật (玫瑰蜜).'],
+    ['腾越老烧', 'Téngyuè lǎoshāo', 'Rượu Đằng Việt', 'Tengyue baijiu', 'tay', 'Rượu trắng thơm mùi gạo của Đằng Xung.'],
+    ['茅粮酒', 'Máoliáng jiǔ', 'Rượu Mao Lương', 'Maoliang baijiu', 'tay', 'Rượu trắng hương nhẹ của huyện Vân (Lâm Thương), khoảng 52 độ.'],
+    ['澜沧江啤酒', 'Láncāngjiāng píjiǔ', 'Bia Lan Thương Giang', 'Lancang River beer', 'tay', 'Bia nhẹ của Lâm Thương, gặp ở nhiều nơi trong Vân Nam.'],
+    ['醉明月酒', 'Zuìmíngyuè jiǔ', 'Rượu Túy Minh Nguyệt', 'Zuimingyue baijiu', 'dong', 'Rượu trắng hương đậm của Thủy Phú (Chiêu Thông), 52–53 độ.'],
+    ['小锅酒', 'Xiǎoguō jiǔ', 'Rượu nấu nồi nhỏ', 'Small-pot corn liquor', 'cn', 'Rượu ngô nấu thủ công, bán theo cân ở chợ Vân Nam. Rượu rời không được mang lên tàu; chỉ mua chai kín có nhãn.'],
+    ['茅台酒', 'Máotái jiǔ', 'Mao Đài', 'Moutai', 'cn', 'Rượu tương hương của Quý Châu, 53 độ, rất đắt và hay bị làm giả.'],
+    ['五粮液', 'Wǔliángyè', 'Ngũ Lương Dịch', 'Wuliangye', 'cn', 'Rượu hương đậm của Nghi Tân (Tứ Xuyên), nấu từ năm loại ngũ cốc.'],
+    ['泸州老窖', 'Lúzhōu Lǎojiào', 'Lô Châu Lão Diếu', 'Luzhou Laojiao', 'cn', 'Rượu hương đậm của Lô Châu (Tứ Xuyên).'],
+    ['汾酒', 'Fénjiǔ', 'Phần Tửu', 'Fenjiu', 'cn', 'Rượu hương nhẹ của Sơn Tây.'],
+    ['黄酒', 'Huángjiǔ', 'Hoàng tửu', 'Yellow rice wine', 'cn', 'Rượu gạo ủ, nổi tiếng nhất ở Thiệu Hưng; uống ấm vào mùa đông.'],
+    ['桂花酒', 'Guìhuājiǔ', 'Rượu hoa mộc', 'Osmanthus wine', 'cn', 'Rượu ngọt thơm hoa mộc, độ nhẹ.'],
+    ['米酒', 'Mǐjiǔ', 'Rượu gạo ngọt', 'Sweet rice wine', 'cn', 'Rượu nếp nhẹ, vị ngọt; quán ăn hay bán theo bình.'],
+    ['青岛啤酒', 'Qīngdǎo píjiǔ', 'Bia Thanh Đảo', 'Tsingtao beer', 'cn', 'Bia phổ biến nhất, siêu thị nào cũng có.'],
+    ['杨林肥酒', 'Yánglín féijiǔ', 'Rượu xanh Dương Lâm', 'Yanglin herbal liquor', 'km', 'Rượu thảo mộc màu xanh ngọc, vị ngọt, 38 độ; có từ năm 1880 ở Dương Lâm, huyện Tung Minh.'],
+    ['梅子酒', 'Méizi jiǔ', 'Rượu mơ', 'Plum wine', 'dl', 'Ngọt, dễ uống nhưng có cồn; để hành lý ký gửi.'],
+    ['鹤庆乾酒', 'Hèqìng qiánjiǔ', 'Rượu càn Hạc Khánh', 'Heqing liquor', 'dl', 'Rượu trắng hương nhẹ nấu từ lúa mạch, men có nhiều vị thuốc; khoảng 50 độ, có chỉ dẫn địa lý.'],
+    ['风花雪月啤酒', 'Fēnghuāxuěyuè píjiǔ', 'Bia Phong Hoa Tuyết Nguyệt', 'Fenghuaxueyue beer', 'dl', 'Bia nhẹ của Đại Lý, vỏ đẹp.'],
+    ['苏里玛酒', 'Sūlǐmǎ jiǔ', 'Rượu ngũ cốc Ma Thoa', 'Sulima wine', 'lj', 'Rượu nhẹ ở hồ Lô Cô.'],
+    ['青稞酒', 'Qīngkē jiǔ', 'Rượu lúa mạch cao nguyên', 'Highland barley liquor', 'sl', 'Không uống rượu khi mới lên cao.'],
   ]) },
   { id: 'hoa', icon: '🌺', title: 'Hoa', items: rows([
     ['冬樱花', 'Dōng yīnghuā', 'Anh đào mùa đông', 'Winter cherry blossom', 'km', 'Nở từ đầu đông, rộ khoảng tháng 12; giữa tháng 1 có thể đã thưa.', 1],
