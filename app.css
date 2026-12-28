@@ -157,3 +157,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sp-row .phrase-main > .sp-star { width: fit-content; font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-bottom: 4px; background: #fdf0d0; color: #7a4b00; }
 .sp-find { display: flex; align-items: center; min-height: 48px; max-width: 48px; text-align: center; font-size: .8rem; }
 .sp-row .phrase-main > .sp-sim { font-size: .75rem; color: var(--sub); }
+.sp-row:has(.sp-foods) { flex-wrap: wrap; }
+.sp-foods { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 12px; }
+.sp-foods b { grid-column: 1 / -1; }
+.sp-foods .chip { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 8px; border-radius: 12px; font-size: .85rem; line-height: 1.25; }
+.sp-foods img { flex: none; width: 40px; height: 40px; object-fit: cover; border-radius: 8px; }
+.sp-foods span span { display: block; color: var(--sub); }

@@ -72,7 +72,7 @@ function renderHome(root) {
     const n = SCENARIOS.filter((s) => s.group === g.id).length;
     return h('a', { class: 'tile', href: '#/s/g/' + g.id }, h('span', { class: 'big-ico' }, g.icon), h('span', { class: 'tile-title' }, g.title), h('span', { class: 'sub' }, n + ' tình huống'));
   })));
-  root.append(offlineBox(true), h('a', { class: 'sos-btn', href: '#/e' }, '🆘 Khẩn cấp · 110 · 120 · 119'), h('a', { class: 'sos-btn places-btn', href: '#/l' }, '🗺️ Địa danh & cần biết'), h('a', { class: 'sos-btn places-btn', href: '#/t' }, '🍜 Món ăn, quả, bánh, đặc sản, rượu, hoa'), h('a', { class: 'sos-btn places-btn', href: '#/c' }, '🧮 Máy tính giá'), h('h1', {}, 'Tình huống'), box, results, main);
+  root.append(offlineBox(true), h('a', { class: 'sos-btn', href: '#/e' }, '🆘 Khẩn cấp · 110 · 120 · 119'), h('a', { class: 'sos-btn places-btn', href: '#/l' }, '🗺️ Địa danh & cần biết'), h('a', { class: 'sos-btn places-btn', href: '#/t' }, '🍜 Món ăn, quả, bánh, đặc sản, rượu, hoa, chợ đêm'), h('a', { class: 'sos-btn places-btn', href: '#/c' }, '🧮 Máy tính giá'), h('h1', {}, 'Tình huống'), box, results, main);
 }
 
 function renderGroup(root, gid) {

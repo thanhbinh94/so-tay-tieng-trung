@@ -1,4 +1,4 @@
-import { SPECIALS, REGIONS } from '../data/index.js';
+import { SPECIALS, REGIONS, PLACES } from '../data/index.js';
 import IMG from '../data/specials-img.js';
 import { stripVi, stripTone, hasHan } from '../lib/text.js';
 import { createPlaceSearch } from '../lib/scsearch.js';
@@ -7,6 +7,7 @@ import { openBigCard } from './bigcard.js';
 import { speakBtn, starBtn, phraseKey, backLink, emptyNote } from './common.js';
 
 const WANT = { zh: '我要这个。', py: 'Wǒ yào zhège.', vi: 'Tôi lấy cái này.' };
+const dishes = new Map(SPECIALS.flatMap((g) => g.items.map((i) => [i.zh, { g, i }])));
 const search = createPlaceSearch({ stripVi, stripTone, hasHan });
 const find = (items, q) => search([{ zh: '', py: '', vi: '', places: items }], q, items.length).map((r) => r.place);
 
@@ -17,14 +18,15 @@ function row(g, i) {
   const im = IMG[i.zh];
   const src = im && 'img/' + im.file;
   return h('div', { class: 'phrase sp-row', id: 'sp-' + i.zh },
-    h('button', { type: 'button', class: 'phrase-main', onclick: () => openBigCard({ zh: i.zh, py: i.py, vi: i.vi, en: i.en, lead: WANT, img: src, note: i.note + (im ? `\n${im.sim ? 'Ảnh món tương tự' : 'Ảnh minh họa'}: ${im.by}, ${im.lic}` : '') }) },
+    h('button', { type: 'button', class: 'phrase-main', onclick: () => openBigCard({ zh: i.zh, py: i.py, vi: i.vi, en: i.en, lead: i.foods ? PLACES.helper : WANT, img: src, note: i.note + (im ? `\n${im.sim ? 'Ảnh tương tự' : 'Ảnh minh họa'}: ${im.by}, ${im.lic}` : '') }) },
       src ? h('img', { class: 'sp-img', src, alt: i.vi, loading: 'lazy', width: 400, height: 300 }) : h('span', { class: 'sp-img none' }, 'Chưa có ảnh'),
       h('span', { class: 'zh small', lang: 'zh-CN' }, i.zh), h('span', { class: 'py' }, i.py), h('span', { class: 'vi' }, i.vi),
       im?.sim ? h('span', { class: 'sp-sim' }, 'Ảnh tương tự') : null,
       i.star ? h('span', { class: 'sp-star' }, '⭐ Đặc sản vùng') : null,
       i.jan ? h('span', { class: 'sp-jan' }, 'Có vào tháng 1') : null,
       h('span', { class: 'note' }, i.note)),
-    h('div', { class: 'phrase-tools' }, src && !im.sim ? null : h('a', { class: 'sp-find', href: 'https://image.baidu.com/search/index?tn=baiduimage&word=' + encodeURIComponent(i.zh), target: '_blank', rel: 'noopener' }, '🔍 Tìm ảnh'), speakBtn(i.zh), starBtn({ k: phraseKey(i.zh), zh: i.zh, py: i.py, vi: i.vi, en: i.en })));
+    h('div', { class: 'phrase-tools' }, src && !im.sim ? null : h('a', { class: 'sp-find', href: 'https://image.baidu.com/search/index?tn=baiduimage&word=' + encodeURIComponent(i.zh), target: '_blank', rel: 'noopener' }, '🔍 Tìm ảnh'), speakBtn(i.zh), starBtn({ k: phraseKey(i.zh), zh: i.zh, py: i.py, vi: i.vi, en: i.en })),
+    i.foods ? h('div', { class: 'sp-foods' }, h('b', {}, 'Món thường có'), i.foods.map((zh) => { const d = dishes.get(zh); return h('a', { class: 'chip', href: `#/t/${d.g.id}/${encodeURIComponent(zh)}` }, IMG[zh] ? h('img', { src: 'img/' + IMG[zh].file, alt: '', loading: 'lazy', width: 40, height: 40 }) : null, h('span', {}, d.i.vi, h('span', { lang: 'zh-CN' }, zh))); })) : null);
 }
 
 export function render(root, params = []) {
@@ -60,7 +62,7 @@ export function render(root, params = []) {
   paint();
   root.append(backLink('#/s', 'Tình huống'), h('h1', {}, '🍜 Đặc sản theo vùng'),
     h('div', { class: 'chips sp-cats sp-scroll' }, SPECIALS.map((x) => h('a', { class: 'chip' + (x === g ? ' on' : ''), href: '#/t/' + x.id }, `${x.icon} ${x.title} (${x.items.length})`))),
-    h('p', { class: 'note' }, 'Chạm vào món để đưa cho người bán xem. Vùng là nơi nổi tiếng nhất; mùa vụ chỉ để tham khảo.'),
+    h('p', { class: 'note' }, g.id === 'cho' ? 'Chạm vào tên chợ để đưa tài xế xem, chạm vào món bên dưới để xem ảnh và cách đọc.' : 'Chạm vào món để đưa cho người bán xem. Vùng là nơi nổi tiếng nhất; mùa vụ chỉ để tham khảo.'),
     g.tip ? h('p', { class: 'note' }, g.tip) : null, box, h('h2', {}, 'Lọc theo vùng'), chips, list,
     h('p', { class: 'note' }, 'Trước khi mang thịt, phô mai, hoa quả, hoa tươi hoặc hạt về nước, hãy hỏi quy định kiểm dịch.'));
 }
