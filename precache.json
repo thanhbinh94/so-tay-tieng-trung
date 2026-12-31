@@ -1,14 +1,14 @@
 {
- "version": "a68c0fa4fb88",
- "bytes": 37175975,
+ "version": "b6e377a3feae",
+ "bytes": 37193719,
  "files": [
   {
    "path": "app.css",
-   "hash": "e7956a04915b5ffd"
+   "hash": "b55bd6b21f30e6d5"
   },
   {
    "path": "app.js",
-   "hash": "a7174a6e73162010"
+   "hash": "a3e7169cb04d993d"
   },
   {
    "path": "audio/index.json",
@@ -45,6 +45,10 @@
   {
    "path": "data/index.js",
    "hash": "5267a67eed939be2"
+  },
+  {
+   "path": "data/photo.js",
+   "hash": "8e0d656005dee7c9"
   },
   {
    "path": "data/places-general.js",
@@ -1684,7 +1688,7 @@
   },
   {
    "path": "lib/back.js",
-   "hash": "d50c3f3ff93254b4"
+   "hash": "c74ed99cc90dc21c"
   },
   {
    "path": "lib/dom.js",
@@ -1719,6 +1723,22 @@
    "hash": "e5257746d7d1752c"
   },
   {
+   "path": "photo/cat-khung.svg",
+   "hash": "926f565e94126043"
+  },
+  {
+   "path": "photo/cau.svg",
+   "hash": "e40093c52c631056"
+  },
+  {
+   "path": "photo/nua-nguoi.svg",
+   "hash": "cc54dd1325405d69"
+  },
+  {
+   "path": "photo/nui.svg",
+   "hash": "1e3a9c357bd1a6ee"
+  },
+  {
    "path": "views/bigcard.js",
    "hash": "3fd8af10314b6211"
   },
@@ -1739,6 +1759,10 @@
    "hash": "6b441db43e22402e"
   },
   {
+   "path": "views/photo.js",
+   "hash": "1c1bc13b0875b280"
+  },
+  {
    "path": "views/places.js",
    "hash": "4d5d9e49b7a5e8b4"
   },
@@ -1752,7 +1776,7 @@
   },
   {
    "path": "views/scenarios.js",
-   "hash": "a946b01c1667358b"
+   "hash": "e7b52134f1b647ca"
   },
   {
    "path": "views/specials.js",

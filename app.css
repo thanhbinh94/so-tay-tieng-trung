@@ -163,3 +163,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sp-foods .chip { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 8px; border-radius: 12px; font-size: .85rem; line-height: 1.25; }
 .sp-foods img { flex: none; width: 40px; height: 40px; object-fit: cover; border-radius: 8px; }
 .sp-foods span span { display: block; color: var(--sub); }
+.ph-frame { padding-top: 12px; }
+.ph-frame h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.ph-frame img { display: block; width: auto; max-width: 100%; max-height: 420px; height: auto; margin: 0 auto 10px; border-radius: 10px; }
+.ph-set { padding: 10px 12px; }
+.ph-set b, .ph-set span { display: block; }
+.ph-set span { color: var(--sub); }

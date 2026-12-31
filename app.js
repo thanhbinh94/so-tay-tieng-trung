@@ -18,6 +18,8 @@ const PRICE_ROUTE = { id: 'c', highlight: 's', load: () => import('./views/price
 
 const SPECIALS_ROUTE = { id: 't', highlight: 's', load: () => import('./views/specials.js') };
 
+const PHOTO_ROUTE = { id: 'a', highlight: 's', load: () => import('./views/photo.js') };
+
 const view = document.getElementById('view');
 const tabs = document.getElementById('tabs');
 const tabEls = new Map();
@@ -42,7 +44,7 @@ if (capApp?.addListener) {
 
 export function parse(hash) {
   const parts = String(hash || '').replace(/^#\/?/, '').split('/').filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
-  const tab = parts[0] === 'e' ? EMERGENCY_ROUTE : parts[0] === 'l' ? PLACES_ROUTE : parts[0] === 'c' ? PRICE_ROUTE : parts[0] === 't' ? SPECIALS_ROUTE : TABS.find((t) => t.id === parts[0]) || TABS[0];
+  const tab = parts[0] === 'e' ? EMERGENCY_ROUTE : parts[0] === 'l' ? PLACES_ROUTE : parts[0] === 'c' ? PRICE_ROUTE : parts[0] === 't' ? SPECIALS_ROUTE : parts[0] === 'a' ? PHOTO_ROUTE : TABS.find((t) => t.id === parts[0]) || TABS[0];
   return { tab, params: parts.slice(1) };
 }
 
