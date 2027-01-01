@@ -15,22 +15,22 @@ export default {
     ] },
   ],
   frames: [
-    { img: 'cau', title: 'Tựa lan can, tay chạm đèn lồng', lines: [
+    { img: 'cau.webp', title: 'Tựa lan can, tay chạm đèn lồng', lines: [
       'Cầm máy dọc. Mắt ở giao điểm trên bên trái, lan can chạy chéo từ góc dưới bên phải vào người.',
       'Người mẫu: đứng chéo khoảng 45°, dồn trọng lượng vào chân sau, một tay đặt hờ lên lan can, tay kia đưa lên đèn lồng. Hạ vai, hơi nghiêng đầu.',
       'Người chụp: máy ngang ngực, đứng cách 2–3 m, zoom khoảng 50 mm trở lên. Chừa chỗ phía trên cho bàn tay và đèn lồng.',
     ] },
-    { img: 'nua-nguoi', title: 'Nửa người, nhìn về khoảng trống', lines: [
+    { img: 'nua-nguoi.webp', title: 'Nửa người, nhìn về khoảng trống', lines: [
       'Mắt nằm trên đường ngang phía trên. Người ở một bên, mặt hướng về phía còn trống.',
       'Người mẫu vuốt nhẹ bím tóc, các ngón tay thả lỏng. Chụp cả lúc nhìn máy và lúc nhìn xuống nước.',
       'Máy ngang mắt. Người đứng cách nền càng xa thì nền càng mờ.',
     ] },
-    { img: 'nui', title: 'Người và núi tuyết', lines: [
-      'Cầm máy ngang. Đất chiếm 1/3 dưới, núi và trời chiếm 2/3 trên.',
+    { img: 'nui.webp', title: 'Người và núi tuyết', lines: [
+      'Cầm máy ngang. Đất chiếm không quá 1/3 dưới, phần còn lại dành cho núi và trời.',
       'Người đứng ở đường dọc bên phải hoặc bên trái, đừng che đỉnh núi.',
       'Muốn núi trông to: người chụp lùi xa rồi zoom vào, thay vì đứng gần chụp góc rộng.',
     ] },
-    { img: 'cat-khung', title: 'Cắt khung ở đâu', lines: [
+    { img: 'cat-khung.webp', title: 'Cắt khung ở đâu', lines: [
       'Đường xanh: cắt được. Đường đỏ: tránh, vì cắt đúng khớp làm người trông cụt.',
       'Chụp cả người thì chừa một khoảng dưới bàn chân. Hạ máy ngang hông để chân trông dài hơn.',
     ] },

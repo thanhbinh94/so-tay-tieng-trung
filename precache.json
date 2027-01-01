@@ -1,6 +1,6 @@
 {
- "version": "b6e377a3feae",
- "bytes": 37193719,
+ "version": "d2dcee666d67",
+ "bytes": 37674839,
  "files": [
   {
    "path": "app.css",
@@ -48,7 +48,7 @@
   },
   {
    "path": "data/photo.js",
-   "hash": "8e0d656005dee7c9"
+   "hash": "9a9fca3913be7579"
   },
   {
    "path": "data/places-general.js",
@@ -1723,20 +1723,20 @@
    "hash": "e5257746d7d1752c"
   },
   {
-   "path": "photo/cat-khung.svg",
-   "hash": "926f565e94126043"
+   "path": "photo/cat-khung.webp",
+   "hash": "9df143dd65cf83e7"
   },
   {
-   "path": "photo/cau.svg",
-   "hash": "e40093c52c631056"
+   "path": "photo/cau.webp",
+   "hash": "1966de362515d385"
   },
   {
-   "path": "photo/nua-nguoi.svg",
-   "hash": "cc54dd1325405d69"
+   "path": "photo/nua-nguoi.webp",
+   "hash": "6a4e91eb7740fd97"
   },
   {
-   "path": "photo/nui.svg",
-   "hash": "1e3a9c357bd1a6ee"
+   "path": "photo/nui.webp",
+   "hash": "43b84743272ed504"
   },
   {
    "path": "views/bigcard.js",
@@ -1760,7 +1760,7 @@
   },
   {
    "path": "views/photo.js",
-   "hash": "1c1bc13b0875b280"
+   "hash": "898f2336f388b631"
   },
   {
    "path": "views/places.js",
